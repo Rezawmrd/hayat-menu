@@ -1,3373 +1,1282 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>HAYAT COMPLEX</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    font-family:'Vazirmatn',sans-serif;
-    background:#090909;
-    color:#fff;
-    min-height:100vh;
-}
-
-body.modal-open{
-    overflow:hidden;
-}
-
-button,
-input{
-    font-family:inherit;
-}
-
-button{
-    cursor:pointer;
-}
-
-a{
-    color:inherit;
-    text-decoration:none;
-}
-
-
-/* =========================
-   INTRO
-========================= */
-
-#intro{
-    position:fixed;
-    inset:0;
-    background:#090909;
-    z-index:99999;
-
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-
-    animation:introOut 1s ease 2.4s forwards;
-}
-
-#intro img{
-    width:130px;
-    height:130px;
-
-    object-fit:cover;
-
-    border-radius:50%;
-
-    border:2px solid #d4af37;
-
-    box-shadow:
-        0 0 30px rgba(212,175,55,.16),
-        0 0 80px rgba(212,175,55,.05);
-
-    animation:logoIn 1.2s ease both;
-}
-
-#intro h1{
-    margin-top:22px;
-
-    color:#d4af37;
-
-    font-size:20px;
-
-    letter-spacing:4px;
-
-    font-weight:700;
-
-    animation:titleIn 1s ease .3s both;
-}
-
-@keyframes logoIn{
-
-    from{
-        opacity:0;
-        transform:scale(.7);
-    }
-
-    to{
-        opacity:1;
-        transform:scale(1);
-    }
-
-}
-
-@keyframes titleIn{
-
-    from{
-        opacity:0;
-        transform:translateY(12px);
-    }
-
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-
-}
-
-@keyframes introOut{
-
-    to{
-        opacity:0;
-        visibility:hidden;
-        pointer-events:none;
-    }
-
-}
-
-
-/* =========================
-   HEADER
-========================= */
-
-header{
-    width:100%;
-    padding:18px 16px 8px;
-    position:relative;
-    z-index:10;
-}
-
-.topbar{
-    max-width:850px;
-    margin:auto;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-.brand{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-.brand-name{
-    color:#d4af37;
-
-    font-size:19px;
-
-    font-weight:800;
-
-    letter-spacing:2px;
-}
-
-
-/* =========================
-   HERO SLIDER
-========================= */
-
-.hero{
-    max-width:850px;
-
-    margin:12px auto 0;
-
-    padding:0 12px;
-}
-
-.slider{
-    position:relative;
-
-    width:100%;
-
-    height:230px;
-
-    overflow:hidden;
-
-    border-radius:24px;
-
-    background:#111;
-
-    border:1px solid rgba(212,175,55,.25);
-
-    box-shadow:
-        0 15px 45px rgba(0,0,0,.35);
-}
-
-.slide{
-    position:absolute;
-
-    inset:0;
-
-    opacity:0;
-
-    transform:scale(1.04);
-
-    transition:
-        opacity .8s ease,
-        transform 4s ease;
-
-    pointer-events:none;
-}
-
-.slide.active{
-    opacity:1;
-
-    transform:scale(1);
-}
-
-.slide img{
-    width:100%;
-    height:100%;
-
-    object-fit:cover;
-
-    display:block;
-
-    filter:brightness(.58);
-}
-
-.slide::after{
-    content:"";
-
-    position:absolute;
-
-    inset:0;
-
-    background:
-        linear-gradient(
-            to top,
-            rgba(0,0,0,.78),
-            rgba(0,0,0,.08) 60%,
-            rgba(0,0,0,.2)
-        );
-}
-
-.slide-content{
-    position:absolute;
-
-    z-index:2;
-
-    right:24px;
-    bottom:27px;
-    left:24px;
-}
-
-.slide-small{
-    color:#d4af37;
-
-    font-size:12px;
-
-    margin-bottom:6px;
-}
-
-.slide-title{
-    font-size:25px;
-
-    font-weight:800;
-}
-
-.slide-text{
-    margin-top:4px;
-
-    color:#ddd;
-
-    font-size:12px;
-}
-
-.slider-dots{
-    position:absolute;
-
-    z-index:5;
-
-    bottom:12px;
-
-    left:50%;
-
-    transform:translateX(-50%);
-
-    display:flex;
-
-    gap:6px;
-}
-
-.slider-dot{
-    width:7px;
-    height:7px;
-
-    border:0;
-
-    border-radius:50%;
-
-    background:rgba(255,255,255,.4);
-
-    transition:.3s;
-}
-
-.slider-dot.active{
-    width:22px;
-
-    border-radius:10px;
-
-    background:#d4af37;
-}
-
-
-/* =========================
-   SEARCH
-========================= */
-
-.search-box{
-    max-width:850px;
-
-    margin:16px auto 0;
-
-    padding:0 12px;
-}
-
-.search-button{
-    width:100%;
-
-    height:52px;
-
-    border:1px solid rgba(212,175,55,.25);
-
-    border-radius:15px;
-
-    background:#111;
-
-    color:#aaa;
-
-    display:flex;
-
-    align-items:center;
-
-    gap:11px;
-
-    padding:0 17px;
-
-    text-align:right;
-
-    font-size:13px;
-
-    transition:.25s;
-}
-
-.search-button:hover{
-    border-color:rgba(212,175,55,.6);
-
-    color:#ddd;
-}
-
-.search-icon{
-    color:#d4af37;
-
-    font-size:20px;
-}
-
-
-/* =========================
-   CATEGORIES
-========================= */
-
-.categories-section{
-    max-width:850px;
-
-    margin:26px auto 0;
-
-    padding:0 12px;
-}
-
-.section-heading{
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-
-    margin-bottom:13px;
-}
-
-.section-heading h2{
-    font-size:17px;
-
-    font-weight:700;
-}
-
-.section-heading span{
-    color:#777;
-
-    font-size:11px;
-}
-
-.categories{
-    display:grid;
-
-    grid-template-columns:repeat(3,1fr);
-
-    gap:10px;
-}
-
-.category-card{
-    position:relative;
-
-    height:108px;
-
-    overflow:hidden;
-
-    border-radius:17px;
-
-    border:1px solid rgba(212,175,55,.22);
-
-    background:#111;
-
-    cursor:pointer;
-
-    transition:
-        transform .25s,
-        border-color .25s;
-}
-
-.category-card:hover{
-    transform:translateY(-3px);
-
-    border-color:rgba(212,175,55,.7);
-}
-
-.category-card:active{
-    transform:scale(.97);
-}
-
-.category-card img{
-    width:100%;
-    height:100%;
-
-    object-fit:cover;
-
-    opacity:.63;
-
-    transition:.4s;
-}
-
-.category-card:hover img{
-    transform:scale(1.06);
-}
-
-.category-card::after{
-    content:"";
-
-    position:absolute;
-
-    inset:0;
-
-    background:
-        linear-gradient(
-            to top,
-            rgba(0,0,0,.86),
-            rgba(0,0,0,.08)
-        );
-}
-
-.category-name{
-    position:absolute;
-
-    z-index:2;
-
-    right:10px;
-    left:10px;
-    bottom:9px;
-
-    font-size:13px;
-
-    font-weight:600;
-
-    text-align:center;
-}
-
-
-/* =========================
-   MODAL
-========================= */
-
-.modal{
-    position:fixed;
-
-    inset:0;
-
-    z-index:5000;
-
-    display:none;
-
-    background:rgba(0,0,0,.75);
-
-    backdrop-filter:blur(8px);
-}
-
-.modal.open{
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-}
-
-.modal-panel{
-    width:min(850px,94vw);
-
-    height:min(82vh,760px);
-
-    background:#101010;
-
-    border:1px solid rgba(212,175,55,.3);
-
-    border-radius:24px;
-
-    box-shadow:
-        0 25px 90px rgba(0,0,0,.7);
-
-    display:flex;
-
-    flex-direction:column;
-
-    overflow:hidden;
-
-    animation:modalIn .3s ease;
-}
-
-@keyframes modalIn{
-
-    from{
-        opacity:0;
-
-        transform:
-            translateY(25px)
-            scale(.97);
-    }
-
-    to{
-        opacity:1;
-
-        transform:
-            translateY(0)
-            scale(1);
-    }
-
-}
-
-.modal-header{
-    min-height:70px;
-
-    padding:12px 18px;
-
-    border-bottom:1px solid rgba(255,255,255,.07);
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-}
-
-.modal-title{
-    display:flex;
-
-    flex-direction:column;
-
-    gap:2px;
-}
-
-.modal-title strong{
-    color:#d4af37;
-
-    font-size:19px;
-}
-
-.modal-title span{
-    color:#777;
-
-    font-size:10px;
-}
-
-.close-btn{
-    width:39px;
-    height:39px;
-
-    border:1px solid rgba(255,255,255,.12);
-
-    border-radius:50%;
-
-    background:#181818;
-
-    color:#fff;
-
-    font-size:24px;
-
-    line-height:1;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    transition:.25s;
-}
-
-.close-btn:hover{
-    background:#d4af37;
-
-    color:#111;
-}
-
-.modal-body{
-    flex:1;
-
-    overflow-y:auto;
-
-    padding:15px;
-}
-
-.modal-body::-webkit-scrollbar{
-    width:5px;
-}
-
-.modal-body::-webkit-scrollbar-thumb{
-    background:#333;
-
-    border-radius:10px;
-}
-
-
-/* =========================
-   SUB TABS
-========================= */
-
-.sub-tabs{
-    display:flex;
-
-    gap:8px;
-
-    overflow-x:auto;
-
-    padding-bottom:12px;
-
-    margin-bottom:7px;
-}
-
-.sub-tabs::-webkit-scrollbar{
-    display:none;
-}
-
-.sub-tab{
-    flex:none;
-
-    padding:8px 14px;
-
-    border-radius:30px;
-
-    border:1px solid rgba(212,175,55,.22);
-
-    background:#151515;
-
-    color:#aaa;
-
-    font-size:11px;
-
-    transition:.25s;
-}
-
-.sub-tab.active{
-    background:#d4af37;
-
-    border-color:#d4af37;
-
-    color:#111;
-}
-
-
-/* =========================
-   PRODUCTS
-========================= */
-
-.products{
-    display:grid;
-
-    grid-template-columns:1fr 1fr;
-
-    gap:10px;
-}
-
-.product-card{
-    background:#151515;
-
-    border:1px solid rgba(255,255,255,.07);
-
-    border-radius:15px;
-
-    padding:13px;
-
-    min-height:125px;
-
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:space-between;
-
-    transition:.2s;
-}
-
-.product-card:hover{
-    border-color:rgba(212,175,55,.35);
-}
-
-.product-name{
-    font-size:14px;
-
-    font-weight:600;
-}
-
-.product-description{
-    color:#888;
-
-    font-size:10px;
-
-    line-height:1.7;
-
-    margin-top:5px;
-}
-
-.product-bottom{
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-
-    gap:8px;
-
-    margin-top:12px;
-}
-
-.price{
-    color:#d4af37;
-
-    font-size:12px;
-
-    font-weight:700;
-}
-
-.add-btn{
-    border:1px solid rgba(212,175,55,.45);
-
-    background:transparent;
-
-    color:#d4af37;
-
-    border-radius:9px;
-
-    padding:7px 10px;
-
-    font-size:10px;
-
-    transition:.2s;
-}
-
-.add-btn:hover{
-    background:#d4af37;
-
-    color:#111;
-}
-
-
-/* =========================
-   EMPTY
-========================= */
-
-.empty{
-    padding:40px 15px;
-
-    text-align:center;
-
-    color:#777;
-
-    font-size:12px;
-}
-
-
-/* =========================
-   SEARCH MODAL
-========================= */
-
-.search-panel{
-    width:min(850px,94vw);
-
-    height:min(82vh,760px);
-
-    background:#101010;
-
-    border:1px solid rgba(212,175,55,.3);
-
-    border-radius:24px;
-
-    box-shadow:
-        0 25px 90px rgba(0,0,0,.7);
-
-    display:flex;
-
-    flex-direction:column;
-
-    overflow:hidden;
-
-    animation:modalIn .3s ease;
-}
-
-.search-header{
-    padding:15px;
-
-    border-bottom:1px solid rgba(255,255,255,.07);
-}
-
-.search-input-wrap{
-    display:flex;
-
-    gap:8px;
-}
-
-.search-input{
-    flex:1;
-
-    height:48px;
-
-    background:#181818;
-
-    color:#fff;
-
-    border:1px solid rgba(212,175,55,.3);
-
-    border-radius:13px;
-
-    padding:0 15px;
-
-    outline:none;
-
-    font-size:13px;
-}
-
-.search-input:focus{
-    border-color:#d4af37;
-}
-
-.search-close{
-    width:48px;
-    height:48px;
-
-    flex:none;
-
-    border-radius:13px;
-
-    border:1px solid rgba(255,255,255,.12);
-
-    background:#181818;
-
-    color:#fff;
-
-    font-size:22px;
-}
-
-.search-results{
-    flex:1;
-
-    overflow-y:auto;
-
-    padding:15px;
-}
-
-.search-results::-webkit-scrollbar{
-    width:5px;
-}
-
-.search-results::-webkit-scrollbar-thumb{
-    background:#333;
-}
-
-
-/* =========================
-   CART
-========================= */
-
-.cart-toggle{
-    position:fixed;
-
-    z-index:3000;
-
-    left:15px;
-
-    bottom:15px;
-
-    height:51px;
-
-    padding:0 17px;
-
-    border-radius:28px;
-
-    border:1px solid rgba(212,175,55,.65);
-
-    background:#111;
-
-    color:#d4af37;
-
-    box-shadow:
-        0 8px 30px rgba(0,0,0,.45);
-
-    display:flex;
-
-    align-items:center;
-
-    gap:9px;
-
-    font-size:12px;
-
-    transition:.25s;
-}
-
-.cart-toggle:hover{
-    background:#d4af37;
-
-    color:#111;
-}
-
-.cart-count{
-    min-width:22px;
-
-    height:22px;
-
-    border-radius:50%;
-
-    background:#d4af37;
-
-    color:#111;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-size:10px;
-
-    font-weight:800;
-}
-
-.cart-toggle:hover .cart-count{
-    background:#111;
-
-    color:#d4af37;
-}
-
-.cart-panel{
-    position:fixed;
-
-    z-index:3500;
-
-    left:15px;
-
-    bottom:76px;
-
-    width:min(390px,calc(100vw - 30px));
-
-    max-height:70vh;
-
-    background:#111;
-
-    border:1px solid rgba(212,175,55,.35);
-
-    border-radius:20px;
-
-    box-shadow:
-        0 20px 70px rgba(0,0,0,.65);
-
-    display:none;
-
-    flex-direction:column;
-
-    overflow:hidden;
-
-    animation:cartIn .25s ease;
-}
-
-.cart-panel.open{
-    display:flex;
-}
-
-@keyframes cartIn{
-
-    from{
-        opacity:0;
-
-        transform:translateY(12px);
-    }
-
-    to{
-        opacity:1;
-
-        transform:translateY(0);
-    }
-
-}
-
-.cart-head{
-    padding:14px 15px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-
-    border-bottom:1px solid rgba(255,255,255,.07);
-}
-
-.cart-head strong{
-    color:#d4af37;
-}
-
-.cart-close{
-    width:32px;
-    height:32px;
-
-    border-radius:50%;
-
-    border:1px solid rgba(255,255,255,.12);
-
-    background:#1b1b1b;
-
-    color:#fff;
-
-    font-size:19px;
-}
-
-.cart-items{
-    overflow-y:auto;
-
-    padding:12px;
-}
-
-.cart-item{
-    padding:10px;
-
-    border-bottom:1px solid rgba(255,255,255,.06);
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-
-    gap:10px;
-}
-
-.cart-item-name{
-    font-size:12px;
-}
-
-.cart-item-price{
-    color:#d4af37;
-
-    font-size:10px;
-
-    margin-top:3px;
-}
-
-.qty{
-    display:flex;
-
-    align-items:center;
-
-    gap:7px;
-}
-
-.qty button{
-    width:27px;
-    height:27px;
-
-    border-radius:8px;
-
-    border:1px solid rgba(212,175,55,.35);
-
-    background:#181818;
-
-    color:#d4af37;
-}
-
-.qty span{
-    min-width:15px;
-
-    text-align:center;
-
-    font-size:11px;
-}
-
-.cart-bottom{
-    padding:14px;
-
-    border-top:1px solid rgba(255,255,255,.07);
-}
-
-.total{
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-
-    margin-bottom:12px;
-
-    font-size:13px;
-}
-
-.total strong{
-    color:#d4af37;
-}
-
-.table-input{
-    width:100%;
-
-    height:43px;
-
-    border-radius:10px;
-
-    background:#181818;
-
-    border:1px solid rgba(255,255,255,.1);
-
-    color:#fff;
-
-    padding:0 12px;
-
-    outline:none;
-
-    margin-bottom:9px;
-
-    font-size:12px;
-}
-
-.order-btn{
-    width:100%;
-
-    height:45px;
-
-    border:0;
-
-    border-radius:11px;
-
-    background:#d4af37;
-
-    color:#111;
-
-    font-weight:800;
-
-    font-size:12px;
-}
-
-.order-btn:disabled{
-    opacity:.4;
-}
-
-
-/* =========================
-   TOAST
-========================= */
-
-.toast{
-    position:fixed;
-
-    z-index:9990;
-
-    top:20px;
-
-    left:50%;
-
-    transform:
-        translateX(-50%)
-        translateY(-20px);
-
-    background:#d4af37;
-
-    color:#111;
-
-    padding:11px 18px;
-
-    border-radius:30px;
-
-    font-size:11px;
-
-    font-weight:700;
-
-    opacity:0;
-
-    pointer-events:none;
-
-    transition:.3s;
-}
-
-.toast.show{
-    opacity:1;
-
-    transform:
-        translateX(-50%)
-        translateY(0);
-}
-
-
-/* =========================
-   FOOTER
-========================= */
-
-footer{
-    max-width:850px;
-
-    margin:35px auto 0;
-
-    padding:25px 15px 90px;
-
-    border-top:1px solid rgba(255,255,255,.06);
-
-    text-align:center;
-}
-
-.footer-brand{
-    color:#d4af37;
-
-    font-size:15px;
-
-    font-weight:800;
-
-    letter-spacing:2px;
-}
-
-.footer-links{
-    margin-top:13px;
-
-    display:flex;
-
-    justify-content:center;
-
-    flex-wrap:wrap;
-
-    gap:7px;
-}
-
-.footer-links a{
-    color:#888;
-
-    border:1px solid rgba(255,255,255,.08);
-
-    border-radius:20px;
-
-    padding:7px 12px;
-
-    font-size:10px;
-
-    transition:.2s;
-}
-
-.footer-links a:hover{
-    color:#d4af37;
-
-    border-color:rgba(212,175,55,.4);
-}
-
-.footer-copy{
-    margin-top:14px;
-
-    color:#444;
-
-    font-size:9px;
-}
-
-
-/* =========================
-   MOBILE
-========================= */
-
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Vazirmatn',sans-serif;background:#090909;color:#fff;min-height:100vh}
+body.modal-open{overflow:hidden}
+button,input{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* INTRO */
+#intro{position:fixed;inset:0;background:#090909;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:introOut 1s ease 2.4s forwards}
+#intro img{width:130px;height:130px;object-fit:cover;border-radius:50%;border:2px solid #d4af37;box-shadow:0 0 30px rgba(212,175,55,.16),0 0 80px rgba(212,175,55,.05);animation:logoIn 1.2s ease both}
+#intro h1{margin-top:22px;color:#d4af37;font-size:20px;letter-spacing:4px;font-weight:700;animation:titleIn 1s ease .3s both}
+@keyframes logoIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@keyframes titleIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes introOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+/* HEADER */
+header{width:100%;padding:18px 16px 8px;position:relative;z-index:10}
+.topbar{max-width:850px;margin:auto;display:flex;align-items:center;justify-content:center}
+.brand{display:flex;align-items:center;justify-content:center}
+.brand-name{color:#d4af37;font-size:19px;font-weight:800;letter-spacing:2px}
+
+/* HERO */
+.hero{max-width:850px;margin:12px auto 0;padding:0 12px}
+.slider{position:relative;width:100%;height:230px;overflow:hidden;border-radius:24px;background:#111;border:1px solid rgba(212,175,55,.25);box-shadow:0 15px 45px rgba(0,0,0,.35)}
+.slide{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 4s ease;pointer-events:none}
+.slide.active{opacity:1;transform:scale(1)}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.58)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.08) 60%,rgba(0,0,0,.2))}
+.slide-content{position:absolute;z-index:2;right:24px;bottom:27px;left:24px}
+.slide-small{color:#d4af37;font-size:12px;margin-bottom:6px}
+.slide-title{font-size:25px;font-weight:800}
+.slide-text{margin-top:4px;color:#ddd;font-size:12px}
+.slider-dots{position:absolute;z-index:5;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.slider-dot{width:7px;height:7px;border:0;border-radius:50%;background:rgba(255,255,255,.4);transition:.3s}
+.slider-dot.active{width:22px;border-radius:10px;background:#d4af37}
+
+/* SEARCH */
+.search-box{max-width:850px;margin:16px auto 0;padding:0 12px}
+.search-button{width:100%;height:52px;border:1px solid rgba(212,175,55,.25);border-radius:15px;background:#111;color:#aaa;display:flex;align-items:center;gap:11px;padding:0 17px;text-align:right;font-size:13px;transition:.25s}
+.search-button:hover{border-color:rgba(212,175,55,.6);color:#ddd}
+.search-icon{color:#d4af37;font-size:20px}
+
+/* HAYAT CLUB */
+.club-section{max-width:850px;margin:13px auto 0;padding:0 12px}
+.club-card{width:100%;min-height:76px;padding:13px 16px;border:1px solid rgba(212,175,55,.42);border-radius:17px;background:linear-gradient(110deg,#17140c,#111 65%);display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:right;transition:.25s}
+.club-card:hover{border-color:#d4af37;transform:translateY(-2px)}
+.club-card-info{display:flex;align-items:center;gap:12px}
+.club-emblem{width:43px;height:43px;border:1px solid rgba(212,175,55,.55);border-radius:13px;display:grid;place-items:center;color:#d4af37;font-size:22px}
+.club-card-title{color:#d4af37;font-weight:800;font-size:14px;letter-spacing:1px}
+.club-card-subtitle{color:#888;font-size:10px;margin-top:4px}
+.club-card-action{color:#d4af37;font-size:11px;white-space:nowrap}
+.club-user-line{color:#aaa;font-size:10px;margin-top:4px}
+.club-user-line strong{color:#d4af37}
+
+/* CATEGORIES */
+.categories-section{max-width:850px;margin:26px auto 0;padding:0 12px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.section-heading h2{font-size:17px;font-weight:700}
+.section-heading span{color:#777;font-size:11px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.category-card{position:relative;height:108px;overflow:hidden;border-radius:17px;border:1px solid rgba(212,175,55,.22);background:#111;cursor:pointer;transition:transform .25s,border-color .25s}
+.category-card:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.7)}
+.category-card:active{transform:scale(.97)}
+.category-card img{width:100%;height:100%;object-fit:cover;opacity:.63;transition:.4s}
+.category-card:hover img{transform:scale(1.06)}
+.category-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.08))}
+.category-name{position:absolute;z-index:2;right:10px;left:10px;bottom:9px;font-size:13px;font-weight:600;text-align:center}
+
+/* MODALS */
+.modal{position:fixed;inset:0;z-index:5000;display:none;background:rgba(0,0,0,.75);backdrop-filter:blur(8px)}
+.modal.open{display:flex;align-items:center;justify-content:center}
+.modal-panel,.search-panel{width:min(850px,94vw);height:min(82vh,760px);background:#101010;border:1px solid rgba(212,175,55,.3);border-radius:24px;box-shadow:0 25px 90px rgba(0,0,0,.7);display:flex;flex-direction:column;overflow:hidden;animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-header{min-height:70px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between}
+.modal-title{display:flex;flex-direction:column;gap:2px}
+.modal-title strong{color:#d4af37;font-size:19px}
+.modal-title span{color:#777;font-size:10px}
+.close-btn{width:39px;height:39px;border:1px solid rgba(255,255,255,.12);border-radius:50%;background:#181818;color:#fff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.25s}
+.close-btn:hover{background:#d4af37;color:#111}
+.modal-body{flex:1;overflow-y:auto;padding:15px}
+.modal-body::-webkit-scrollbar{width:5px}
+.modal-body::-webkit-scrollbar-thumb{background:#333;border-radius:10px}
+
+/* SUB TABS */
+.sub-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;margin-bottom:7px}
+.sub-tabs::-webkit-scrollbar{display:none}
+.sub-tab{flex:none;padding:8px 14px;border-radius:30px;border:1px solid rgba(212,175,55,.22);background:#151515;color:#aaa;font-size:11px;transition:.25s}
+.sub-tab.active{background:#d4af37;border-color:#d4af37;color:#111}
+
+/* PRODUCTS */
+.products{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.product-card{background:#151515;border:1px solid rgba(255,255,255,.07);border-radius:15px;padding:13px;min-height:125px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.product-card:hover{border-color:rgba(212,175,55,.35)}
+.product-name{font-size:14px;font-weight:600}
+.product-description{color:#888;font-size:10px;line-height:1.7;margin-top:5px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.price{color:#d4af37;font-size:12px;font-weight:700}
+.add-btn{border:1px solid rgba(212,175,55,.45);background:transparent;color:#d4af37;border-radius:9px;padding:7px 10px;font-size:10px;transition:.2s}
+.add-btn:hover{background:#d4af37;color:#111}
+.empty{padding:40px 15px;text-align:center;color:#777;font-size:12px}
+
+/* SEARCH MODAL */
+.search-panel{height:min(82vh,760px)}
+.search-header{padding:15px;border-bottom:1px solid rgba(255,255,255,.07)}
+.search-input-wrap{display:flex;gap:8px}
+.search-input{flex:1;height:48px;background:#181818;color:#fff;border:1px solid rgba(212,175,55,.3);border-radius:13px;padding:0 15px;outline:none;font-size:13px}
+.search-input:focus{border-color:#d4af37}
+.search-close{width:48px;height:48px;flex:none;border-radius:13px;border:1px solid rgba(255,255,255,.12);background:#181818;color:#fff;font-size:22px}
+.search-results{flex:1;overflow-y:auto;padding:15px}
+.search-results::-webkit-scrollbar{width:5px}
+.search-results::-webkit-scrollbar-thumb{background:#333}
+
+/* CLUB MODAL */
+.club-tabs{display:flex;gap:8px;margin-bottom:17px}
+.club-tab{flex:1;padding:11px 8px;border:1px solid rgba(212,175,55,.25);border-radius:11px;background:#171717;color:#aaa;font-size:12px}
+.club-tab.active{background:#d4af37;color:#111;border-color:#d4af37;font-weight:800}
+.club-form{max-width:480px;margin:0 auto}
+.club-form h3{color:#d4af37;font-size:17px;margin-bottom:7px}
+.club-form p{font-size:11px;color:#888;line-height:1.9;margin-bottom:17px}
+.club-field{margin-bottom:12px}
+.club-field label{display:block;color:#aaa;font-size:11px;margin-bottom:6px}
+.club-input{width:100%;height:47px;border:1px solid rgba(212,175,55,.22);border-radius:11px;background:#181818;color:#fff;padding:0 13px;outline:none;font-size:13px}
+.club-input:focus{border-color:#d4af37}
+.club-submit{width:100%;height:47px;border:0;border-radius:11px;background:#d4af37;color:#111;font-weight:800;font-size:13px;margin-top:7px}
+.club-submit:disabled{opacity:.5;cursor:wait}
+.club-message{display:none;padding:11px;border-radius:10px;font-size:11px;line-height:1.8;margin-bottom:13px}
+.club-message.show{display:block}
+.club-message.error{background:rgba(180,45,45,.13);border:1px solid rgba(220,70,70,.3);color:#ffaaaa}
+.club-message.success{background:rgba(50,150,90,.12);border:1px solid rgba(70,180,110,.3);color:#9ce2b1}
+.club-dashboard{display:none}
+.club-profile{border:1px solid rgba(212,175,55,.25);border-radius:16px;padding:16px;background:linear-gradient(120deg,#1c190f,#131313);margin-bottom:15px}
+.club-profile-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.club-profile-name{font-size:16px;font-weight:800}
+.club-profile-username{font-size:11px;color:#888;margin-top:5px;direction:ltr;text-align:right}
+.club-points{min-width:95px;text-align:center;border:1px solid rgba(212,175,55,.35);border-radius:13px;padding:10px}
+.club-points strong{display:block;color:#d4af37;font-size:23px}
+.club-points span{color:#888;font-size:9px}
+.club-profile-phone{color:#999;font-size:11px;margin-top:13px}
+.club-dashboard-actions{display:flex;gap:8px;margin:13px 0}
+.club-action{flex:1;padding:10px;border:1px solid rgba(212,175,55,.25);border-radius:10px;background:#171717;color:#d4af37;font-size:11px}
+.club-section-title{font-size:14px;color:#d4af37;margin:20px 0 10px}
+.club-order{padding:13px;margin-bottom:9px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#151515}
+.club-order-top{display:flex;justify-content:space-between;gap:10px;font-size:11px}
+.club-order-date{color:#888}
+.club-order-total{color:#d4af37;font-weight:700}
+.club-order-status{font-size:10px;color:#aaa;margin-top:7px}
+.club-order-items{font-size:10px;color:#999;line-height:2;margin-top:7px;white-space:normal}
+.club-points-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:11px}
+.club-points-row strong{color:#d4af37}
+.club-logout{display:block;margin:20px auto 5px;padding:9px 20px;border:1px solid rgba(220,80,80,.35);border-radius:20px;background:transparent;color:#e88;font-size:11px}
+
+/* CART */
+.cart-toggle{position:fixed;z-index:3000;left:15px;bottom:15px;height:51px;padding:0 17px;border-radius:28px;border:1px solid rgba(212,175,55,.65);background:#111;color:#d4af37;box-shadow:0 8px 30px rgba(0,0,0,.45);display:flex;align-items:center;gap:9px;font-size:12px;transition:.25s}
+.cart-toggle:hover{background:#d4af37;color:#111}
+.cart-count{min-width:22px;height:22px;border-radius:50%;background:#d4af37;color:#111;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}
+.cart-toggle:hover .cart-count{background:#111;color:#d4af37}
+.cart-panel{position:fixed;z-index:3500;left:15px;bottom:76px;width:min(390px,calc(100vw - 30px));max-height:70vh;background:#111;border:1px solid rgba(212,175,55,.35);border-radius:20px;box-shadow:0 20px 70px rgba(0,0,0,.65);display:none;flex-direction:column;overflow:hidden;animation:cartIn .25s ease}
+.cart-panel.open{display:flex}
+@keyframes cartIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.cart-head{padding:14px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07)}
+.cart-head strong{color:#d4af37}
+.cart-close{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:#1b1b1b;color:#fff;font-size:19px}
+.cart-items{overflow-y:auto;padding:12px}
+.cart-item{padding:10px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cart-item-name{font-size:12px}
+.cart-item-price{color:#d4af37;font-size:10px;margin-top:3px}
+.qty{display:flex;align-items:center;gap:7px}
+.qty button{width:27px;height:27px;border-radius:8px;border:1px solid rgba(212,175,55,.35);background:#181818;color:#d4af37}
+.qty span{min-width:15px;text-align:center;font-size:11px}
+.cart-bottom{padding:14px;border-top:1px solid rgba(255,255,255,.07)}
+.total{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:13px}
+.total strong{color:#d4af37}
+.table-input{width:100%;height:43px;border-radius:10px;background:#181818;border:1px solid rgba(255,255,255,.1);color:#fff;padding:0 12px;outline:none;margin-bottom:9px;font-size:12px}
+.order-btn{width:100%;height:45px;border:0;border-radius:11px;background:#d4af37;color:#111;font-weight:800;font-size:12px}
+.order-btn:disabled{opacity:.4}
+
+/* TOAST */
+.toast{position:fixed;z-index:9990;top:20px;left:50%;transform:translateX(-50%) translateY(-20px);background:#d4af37;color:#111;padding:11px 18px;border-radius:30px;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:.3s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* FOOTER */
+footer{max-width:850px;margin:35px auto 0;padding:25px 15px 90px;border-top:1px solid rgba(255,255,255,.06);text-align:center}
+.footer-brand{color:#d4af37;font-size:15px;font-weight:800;letter-spacing:2px}
+.footer-links{margin-top:13px;display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
+.footer-links a{color:#888;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:7px 12px;font-size:10px;transition:.2s}
+.footer-links a:hover{color:#d4af37;border-color:rgba(212,175,55,.4)}
+.footer-copy{margin-top:14px;color:#444;font-size:9px}
+
+/* MOBILE */
 @media(max-width:600px){
-
-    header{
-        padding-top:13px;
-    }
-
-    .brand-name{
-        font-size:17px;
-    }
-
-    .hero{
-        margin-top:8px;
-    }
-
-    .slider{
-        height:205px;
-
-        border-radius:20px;
-    }
-
-    .slide-title{
-        font-size:22px;
-    }
-
-    .categories{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .category-card{
-        height:105px;
-    }
-
-    .products{
-        grid-template-columns:1fr;
-    }
-
-    .modal{
-        align-items:flex-end;
-    }
-
-    .modal-panel,
-    .search-panel{
-        width:100%;
-
-        height:91vh;
-
-        border-radius:
-            24px 24px 0 0;
-
-        border-bottom:0;
-    }
-
-    .modal-body{
-        padding:13px;
-    }
-
-    .cart-panel{
-        left:10px;
-
-        width:calc(100vw - 20px);
-
-        bottom:75px;
-    }
-
-    .cart-toggle{
-        left:10px;
-
-        bottom:10px;
-    }
-
+header{padding-top:13px}
+.brand-name{font-size:17px}
+.hero{margin-top:8px}
+.slider{height:205px;border-radius:20px}
+.slide-title{font-size:22px}
+.categories{grid-template-columns:repeat(2,1fr)}
+.category-card{height:105px}
+.products{grid-template-columns:1fr}
+.modal{align-items:flex-end}
+.modal-panel,.search-panel{width:100%;height:91vh;border-radius:24px 24px 0 0;border-bottom:0}
+.modal-body{padding:13px}
+.cart-panel{left:10px;width:calc(100vw - 20px);bottom:75px}
+.cart-toggle{left:10px;bottom:10px}
+.club-profile-top{align-items:flex-start}
 }
-
 </style>
 </head>
 
-
 <body>
 
-
-<!-- =========================
-     INTRO
-========================= -->
-
 <div id="intro">
-
-    <img
-        src="file_000000005f7471fdbdd33eefd3f2e476.png"
-        alt="HAYAT"
-    >
-
-    <h1>
-        HAYAT COMPLEX
-    </h1>
-
+<img src="file_000000005f7471fdbdd33eefd3f2e476.png" alt="HAYAT">
+<h1>HAYAT COMPLEX</h1>
 </div>
-
-
-<!-- =========================
-     HEADER
-========================= -->
 
 <header>
-
-    <div class="topbar">
-
-        <div class="brand">
-
-            <div class="brand-name">
-                HAYAT COMPLEX
-            </div>
-
-        </div>
-
-    </div>
-
+<div class="topbar">
+<div class="brand"><div class="brand-name">HAYAT COMPLEX</div></div>
+</div>
 </header>
 
-
-<!-- =========================
-     SLIDER
-========================= -->
-
 <section class="hero">
-
-    <div class="slider">
-
-        <div class="slide active">
-
-            <img
-                src="https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_13-28-29-065.jpg"
-                alt="فضای بیرونی HAYAT COMPLEX"
-            >
-
-            <div class="slide-content">
-
-                <div class="slide-small">
-                    HAYAT COMPLEX
-                </div>
-
-                <div class="slide-title">
-                    به حیات خوش آمدید
-                </div>
-
-                <div class="slide-text">
-                    جایی برای طعم خوبِ لحظه‌ها
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="slide">
-
-            <img
-                src="https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_13-26-07-466.jpg"
-                alt="سالاد سزار حیات"
-            >
-
-            <div class="slide-content">
-
-                <div class="slide-small">
-                    HAYAT KITCHEN
-                </div>
-
-                <div class="slide-title">
-                    طعم تازه، انتخاب خاص
-                </div>
-
-                <div class="slide-text">
-                    سالاد سزار حیات
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="slide">
-
-            <img
-                src="https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_13-29-56-760.jpg"
-                alt="فضای داخلی HAYAT COMPLEX"
-            >
-
-            <div class="slide-content">
-
-                <div class="slide-small">
-                    HAYAT COMPLEX
-                </div>
-
-                <div class="slide-title">
-                    یک تجربه متفاوت
-                </div>
-
-                <div class="slide-text">
-                    لحظه‌های خوب در حیات
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div
-            class="slider-dots"
-            id="sliderDots"
-        ></div>
-
-    </div>
-
+<div class="slider">
+<div class="slide active">
+<img src="https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_13-28-29-065.jpg" alt="فضای بیرونی HAYAT COMPLEX">
+<div class="slide-content">
+<div class="slide-small">HAYAT COMPLEX</div>
+<div class="slide-title">به حیات خوش آمدید</div>
+<div class="slide-text">جایی برای طعم خوبِ لحظه‌ها</div>
+</div>
+</div>
+<div class="slide">
+<img src="https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_13-26-07-466.jpg" alt="سالاد سزار حیات">
+<div class="slide-content">
+<div class="slide-small">HAYAT KITCHEN</div>
+<div class="slide-title">طعم تازه، انتخاب خاص</div>
+<div class="slide-text">سالاد سزار حیات</div>
+</div>
+</div>
+<div class="slide">
+<img src="https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_13-29-56-760.jpg" alt="فضای داخلی HAYAT COMPLEX">
+<div class="slide-content">
+<div class="slide-small">HAYAT COMPLEX</div>
+<div class="slide-title">یک تجربه متفاوت</div>
+<div class="slide-text">لحظه‌های خوب در حیات</div>
+</div>
+</div>
+<div class="slider-dots" id="sliderDots"></div>
+</div>
 </section>
-
-
-<!-- =========================
-     SEARCH
-========================= -->
 
 <section class="search-box">
-
-    <button
-        class="search-button"
-        id="openSearch2"
-    >
-
-        <span class="search-icon">
-            ⌕
-        </span>
-
-        <span>
-            جستجو در منوی حیات...
-        </span>
-
-    </button>
-
+<button class="search-button" id="openSearch2">
+<span class="search-icon">⌕</span>
+<span>جستجو در منوی حیات...</span>
+</button>
 </section>
 
-
-<!-- =========================
-     CATEGORIES
-========================= -->
+<!-- HAYAT CLUB BUTTON -->
+<section class="club-section">
+<button class="club-card" id="openClub">
+<div class="club-card-info">
+<div class="club-emblem">✦</div>
+<div>
+<div class="club-card-title">HAYAT CLUB</div>
+<div class="club-card-subtitle" id="clubCardSubtitle">باشگاه مشتریان حیات | عضویت و دریافت امتیاز</div>
+<div class="club-user-line" id="clubCardUser" hidden></div>
+</div>
+</div>
+<div class="club-card-action" id="clubCardAction">ورود / عضویت ←</div>
+</button>
+</section>
 
 <section class="categories-section">
-
-    <div class="section-heading">
-
-        <h2>
-            منوی حیات
-        </h2>
-
-        <span>
-            دسته‌بندی‌ها
-        </span>
-
-    </div>
-
-
-    <div
-        class="categories"
-        id="categories"
-    >
-
-        <div class="empty">
-            در حال بارگذاری منو...
-        </div>
-
-    </div>
-
+<div class="section-heading">
+<h2>منوی حیات</h2>
+<span>دسته‌بندی‌ها</span>
+</div>
+<div class="categories" id="categories">
+<div class="empty">در حال بارگذاری منو...</div>
+</div>
 </section>
 
-
-<!-- =========================
-     CATEGORY MODAL
-========================= -->
-
-<div
-    class="modal"
-    id="categoryModal"
->
-
-    <div class="modal-panel">
-
-        <div class="modal-header">
-
-            <div class="modal-title">
-
-                <strong id="modalCategoryTitle">
-                    منو
-                </strong>
-
-                <span>
-                    انتخاب کنید
-                </span>
-
-            </div>
-
-
-            <button
-                class="close-btn"
-                id="closeCategory"
-            >
-                ×
-            </button>
-
-        </div>
-
-
-        <div class="modal-body">
-
-            <div
-                class="sub-tabs"
-                id="subTabs"
-            ></div>
-
-
-            <div
-                class="products"
-                id="modalProducts"
-            ></div>
-
-        </div>
-
-    </div>
-
+<!-- CATEGORY MODAL -->
+<div class="modal" id="categoryModal">
+<div class="modal-panel">
+<div class="modal-header">
+<div class="modal-title">
+<strong id="modalCategoryTitle">منو</strong>
+<span>انتخاب کنید</span>
+</div>
+<button class="close-btn" id="closeCategory">×</button>
+</div>
+<div class="modal-body">
+<div class="sub-tabs" id="subTabs"></div>
+<div class="products" id="modalProducts"></div>
+</div>
+</div>
 </div>
 
-
-<!-- =========================
-     SEARCH MODAL
-========================= -->
-
-<div
-    class="modal"
-    id="searchModal"
->
-
-    <div class="search-panel">
-
-        <div class="search-header">
-
-            <div class="search-input-wrap">
-
-                <input
-                    id="searchInput"
-                    class="search-input"
-                    type="text"
-                    placeholder="نام غذا، نوشیدنی یا آیتم مورد نظر..."
-                    autocomplete="off"
-                >
-
-
-                <button
-                    class="search-close"
-                    id="closeSearch"
-                >
-                    ×
-                </button>
-
-            </div>
-
-        </div>
-
-
-        <div
-            class="search-results"
-            id="searchResults"
-        >
-
-            <div class="empty">
-                برای جستجو، نام آیتم را وارد کنید.
-            </div>
-
-        </div>
-
-    </div>
-
+<!-- SEARCH MODAL -->
+<div class="modal" id="searchModal">
+<div class="search-panel">
+<div class="search-header">
+<div class="search-input-wrap">
+<input id="searchInput" class="search-input" type="text" placeholder="نام غذا، نوشیدنی یا آیتم مورد نظر..." autocomplete="off">
+<button class="search-close" id="closeSearch">×</button>
+</div>
+</div>
+<div class="search-results" id="searchResults">
+<div class="empty">برای جستجو، نام آیتم را وارد کنید.</div>
+</div>
+</div>
 </div>
 
+<!-- CLUB MODAL -->
+<div class="modal" id="clubModal">
+<div class="modal-panel">
+<div class="modal-header">
+<div class="modal-title">
+<strong>HAYAT CLUB</strong>
+<span>باشگاه مشتریان حیات</span>
+</div>
+<button class="close-btn" id="closeClub">×</button>
+</div>
+<div class="modal-body">
 
-<!-- =========================
-     CART BUTTON
-========================= -->
+<div id="clubAuthArea">
+<div class="club-tabs">
+<button class="club-tab active" id="showLoginTab">ورود اعضا</button>
+<button class="club-tab" id="showRegisterTab">عضویت جدید</button>
+</div>
 
-<button
-    class="cart-toggle"
-    id="cartToggle"
->
+<div id="clubMessage" class="club-message"></div>
 
-    <span>
-        سبد سفارش
-    </span>
+<form id="clubLoginForm" class="club-form">
+<h3>خوش برگشتی!</h3>
+<p>برای ورود به باشگاه مشتریان، نام کاربری و رمز عبورت رو وارد کن.</p>
+<div class="club-field">
+<label for="loginUsername">نام کاربری</label>
+<input class="club-input" id="loginUsername" name="username" type="text" autocomplete="username" required minlength="4" maxlength="20" placeholder="نام کاربری">
+</div>
+<div class="club-field">
+<label for="loginPassword">رمز عبور</label>
+<input class="club-input" id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="رمز عبور">
+</div>
+<button class="club-submit" type="submit">ورود به حساب</button>
+</form>
 
-    <span
-        class="cart-count"
-        id="cartCount"
-    >
-        ۰
-    </span>
+<form id="clubRegisterForm" class="club-form" hidden>
+<h3>عضویت در HAYAT CLUB</h3>
+<p>با عضویت در باشگاه حیات، سوابق سفارش‌ها و امتیازهای خودت رو در یک حساب مشاهده کن. عضویت اختیاریه و بدون عضویت هم می‌تونی سفارش بدی.</p>
+<div class="club-field">
+<label for="registerFullName">نام و نام خانوادگی</label>
+<input class="club-input" id="registerFullName" name="full_name" type="text" autocomplete="name" required maxlength="100" placeholder="نام و نام خانوادگی">
+</div>
+<div class="club-field">
+<label for="registerPhone">شماره موبایل</label>
+<input class="club-input" id="registerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="شماره موبایل">
+</div>
+<div class="club-field">
+<label for="registerUsername">نام کاربری</label>
+<input class="club-input" id="registerUsername" name="username" type="text" autocomplete="username" required minlength="4" maxlength="20" pattern="[A-Za-z0-9_]{4,20}" placeholder="حداقل ۴ حرف انگلیسی، عدد یا _">
+</div>
+<div class="club-field">
+<label for="registerPassword">رمز عبور</label>
+<input class="club-input" id="registerPassword" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="حداقل ۸ کاراکتر">
+</div>
+<button class="club-submit" type="submit">ساخت حساب کاربری</button>
+</form>
+</div>
 
+<!-- MEMBER DASHBOARD -->
+<div class="club-dashboard" id="clubDashboard">
+<div class="club-profile">
+<div class="club-profile-top">
+<div>
+<div class="club-profile-name" id="memberName">عضو حیات</div>
+<div class="club-profile-username" id="memberUsername"></div>
+</div>
+<div class="club-points">
+<strong id="memberPoints">۰</strong>
+<span>امتیاز شما</span>
+</div>
+</div>
+<div class="club-profile-phone" id="memberPhone"></div>
+</div>
+
+<div class="club-dashboard-actions">
+<button class="club-action" id="refreshClub">به‌روزرسانی اطلاعات</button>
+</div>
+
+<h3 class="club-section-title">تاریخچه سفارش‌های من</h3>
+<div id="memberOrders">
+<div class="empty">در حال دریافت سفارش‌ها...</div>
+</div>
+
+<h3 class="club-section-title">گردش امتیازها</h3>
+<div id="memberPointsHistory">
+<div class="empty">در حال دریافت امتیازها...</div>
+</div>
+
+<button class="club-logout" id="clubLogout">خروج از حساب کاربری</button>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- CART -->
+<button class="cart-toggle" id="cartToggle">
+<span>سبد سفارش</span>
+<span class="cart-count" id="cartCount">۰</span>
 </button>
 
-
-<!-- =========================
-     CART PANEL
-========================= -->
-
-<div
-    class="cart-panel"
-    id="cartPanel"
->
-
-    <div class="cart-head">
-
-        <strong>
-            سبد سفارش
-        </strong>
-
-
-        <button
-            class="cart-close"
-            id="cartClose"
-        >
-            ×
-        </button>
-
-    </div>
-
-
-    <div
-        class="cart-items"
-        id="cartItems"
-    ></div>
-
-
-    <div class="cart-bottom">
-
-        <div class="total">
-
-            <span>
-                مبلغ کل
-            </span>
-
-            <strong id="cartTotal">
-                ۰ تومان
-            </strong>
-
-        </div>
-
-
-        <input
-            id="tableNumber"
-            class="table-input"
-            type="text"
-            inputmode="numeric"
-            placeholder="شماره میز"
-        >
-
-
-        <button
-            class="order-btn"
-            id="orderBtn"
-        >
-            ثبت سفارش
-        </button>
-
-    </div>
-
+<div class="cart-panel" id="cartPanel">
+<div class="cart-head">
+<strong>سبد سفارش</strong>
+<button class="cart-close" id="cartClose">×</button>
+</div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-bottom">
+<div class="total">
+<span>مبلغ کل</span>
+<strong id="cartTotal">۰ تومان</strong>
+</div>
+<input id="tableNumber" class="table-input" type="text" inputmode="numeric" placeholder="شماره میز">
+<button class="order-btn" id="orderBtn">ثبت سفارش</button>
+</div>
 </div>
 
-
-<!-- =========================
-     TOAST
-========================= -->
-
-<div
-    class="toast"
-    id="addToast"
->
-    به سبد سفارش اضافه شد
-</div>
-
-
-<!-- =========================
-     FOOTER
-========================= -->
+<div class="toast" id="addToast">به سبد سفارش اضافه شد</div>
 
 <footer>
-
-    <div class="footer-brand">
-        HAYAT COMPLEX
-    </div>
-
-
-    <div class="footer-links">
-
-        <a href="tel:+989011286503">
-            تماس
-        </a>
-
-
-        <a
-            href="https://instagram.com/hayat_complex"
-            target="_blank"
-            rel="noopener"
-        >
-            اینستاگرام
-        </a>
-
-
-        <a
-            href="https://maps.app.goo.gl/aWadQYgRioEBqEuSA"
-            target="_blank"
-            rel="noopener"
-        >
-            مسیریابی
-        </a>
-
-    </div>
-
-
-    <div class="footer-copy">
-        Digital Menu
-    </div>
-
+<div class="footer-brand">HAYAT COMPLEX</div>
+<div class="footer-links">
+<a href="tel:+989011286503">تماس</a>
+<a href="https://instagram.com/hayat_complex" target="_blank" rel="noopener">اینستاگرام</a>
+<a href="https://maps.app.goo.gl/aWadQYgRioEBqEuSA" target="_blank" rel="noopener">مسیریابی</a>
+</div>
+<div class="footer-copy">Digital Menu</div>
 </footer>
 
-
 <script>
-
-
 /* ==========================================
    SUPABASE
 ========================================== */
+const SUPABASE_URL = "https://lryoqddbyasdtjdrwpvx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pZbQaJ78di1MH3PUcJfeyw_0vPl43k9";
+const CLUB_AUTH_URL = "https://lryoqddbyasdtjdrwpvx.supabase.co/functions/v1/hayat-club-auth";
 
-const SUPABASE_URL =
-    "https://lryoqddbyasdtjdrwpvx.supabase.co";
-
-
-const SUPABASE_KEY =
-    "sb_publishable_pZbQaJ78di1MH3PUcJfeyw_0vPl43k9";
-
-
-const supabaseClient =
-    window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_KEY
-    );
-
+const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 /* ==========================================
    DATA
 ========================================== */
-
 let menuSections = [];
-
 let menuItems = [];
-
 let cart = [];
-
 let currentCategory = null;
-
 let currentSubcategory = null;
-
-
-/* ==========================================
-   CATEGORY IMAGES
-========================================== */
+let currentMember = null;
 
 const categoryImages = {
-
-    breakfast:
-        "https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_00-28-48-300.jpg",
-
-    food:
-        "https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_00-29-24-707.jpg",
-
-    salad:
-        "https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_00-29-57-852.jpg",
-
-    hot:
-        "https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_00-30-29-392.jpg",
-
-    cold:
-        "https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_00-30-51-639.jpg",
-
-    cake:
-        "https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_00-31-49-765.jpg",
-
-    takeaway:
-        "https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_00-31-26-773.jpg"
-
+breakfast:"https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_00-28-48-300.jpg",
+food:"https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_00-29-24-707.jpg",
+salad:"https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_00-29-57-852.jpg",
+hot:"https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_00-30-29-392.jpg",
+cold:"https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_00-30-51-639.jpg",
+cake:"https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_00-31-49-765.jpg",
+takeaway:"https://rezawmrd.github.io/hayat-menu/Picsart_26-09-30_00-31-26-773.jpg"
 };
-
 
 /* ==========================================
    HELPERS
 ========================================== */
-
 function formatPrice(price){
-
-    return Number(price || 0)
-        .toLocaleString("fa-IR")
-        + " تومان";
-
+return Number(price||0).toLocaleString("fa-IR")+" تومان";
 }
 
+function formatNumber(number){
+return Number(number||0).toLocaleString("fa-IR");
+}
 
 function escapeHTML(value){
-
-    return String(value ?? "")
-        .replace(/&/g,"&amp;")
-        .replace(/</g,"&lt;")
-        .replace(/>/g,"&gt;")
-        .replace(/"/g,"&quot;")
-        .replace(/'/g,"&#039;");
-
+return String(value??"")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
 }
-
 
 function normalizeValue(value){
-
-    return String(value ?? "")
-        .trim()
-        .toLowerCase();
-
+return String(value??"").trim().toLowerCase();
 }
 
-
-function matchesSectionValue(
-    value,
-    section
-){
-
-    const normalizedValue =
-        normalizeValue(value);
-
-    if(!normalizedValue || !section)
-        return false;
-
-
-    const sectionId =
-        normalizeValue(section.id);
-
-    const sectionName =
-        normalizeValue(section.name);
-
-
-    return (
-        normalizedValue === sectionId ||
-        normalizedValue === sectionName
-    );
-
+function matchesSectionValue(value,section){
+const normalizedValue=normalizeValue(value);
+if(!normalizedValue||!section)return false;
+return normalizedValue===normalizeValue(section.id)||normalizedValue===normalizeValue(section.name);
 }
 
+function showToast(message){
+const toast=document.getElementById("addToast");
+toast.textContent=message;
+toast.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
+}
 
 /* ==========================================
    LOAD MENU
 ========================================== */
-
 async function loadDynamicMenu(){
+try{
+const sectionsResponse=await supabaseClient.from("menu_sections").select("*").eq("active",true).order("sort_order",{ascending:true});
+if(sectionsResponse.error)throw sectionsResponse.error;
 
-    try{
+const itemsResponse=await supabaseClient.from("menu_items").select("*").eq("active",true);
+if(itemsResponse.error)throw itemsResponse.error;
 
-        const sectionsResponse =
-            await supabaseClient
-                .from("menu_sections")
-                .select("*")
-                .eq("active",true)
-                .order("sort_order",{ascending:true});
-
-
-        if(sectionsResponse.error)
-            throw sectionsResponse.error;
-
-
-        const itemsResponse =
-            await supabaseClient
-                .from("menu_items")
-                .select("*")
-                .eq("active",true);
-
-
-        if(itemsResponse.error)
-            throw itemsResponse.error;
-
-
-        menuSections =
-            sectionsResponse.data || [];
-
-
-        menuItems =
-            itemsResponse.data || [];
-
-
-        renderCategories();
-
-        renderSearchResults("");
-
-
-    }catch(error){
-
-        console.error(error);
-
-
-        document.getElementById("categories").innerHTML = `
-
-            <div class="empty">
-                خطا در دریافت منو
-            </div>
-
-        `;
-
-    }
-
+menuSections=sectionsResponse.data||[];
+menuItems=itemsResponse.data||[];
+renderCategories();
+renderSearchResults("");
+}catch(error){
+console.error(error);
+document.getElementById("categories").innerHTML='<div class="empty">خطا در دریافت منو</div>';
 }
-
-
-/* ==========================================
-   MAIN SECTIONS
-========================================== */
+}
 
 function getMainSections(){
-
-    return menuSections.filter(section =>
-        !section.parent_id
-    );
-
+return menuSections.filter(section=>!section.parent_id);
 }
-
-
-/* ==========================================
-   CHILD SECTIONS
-========================================== */
 
 function getChildren(main){
-
-    return menuSections.filter(section =>
-        String(section.parent_id)
-        ===
-        String(main.id)
-    );
-
+return menuSections.filter(section=>String(section.parent_id)===String(main.id));
 }
-
-
-/* ==========================================
-   CATEGORY IMAGE
-========================================== */
 
 function getCategoryImage(section){
+if(!section)return "";
+const id=String(section.id||"").trim().toLowerCase();
+const name=String(section.name||"").trim().toLowerCase();
 
-    if(!section)
-        return "";
+if(id==="breakfast"||name==="صبحانه"||name==="breakfast")return categoryImages.breakfast;
+if(id==="food"||name==="شام"||name==="غذا"||name==="food")return categoryImages.food;
+if(id==="salad"||name==="سالاد"||name==="salad")return categoryImages.salad;
+if(id==="hot"||name==="نوشیدنی گرم"||name==="نوشیدنی گذم"||name==="hot")return categoryImages.hot;
+if(id==="cold"||name==="نوشیدنی سرد"||name==="cold")return categoryImages.cold;
+if(id==="cake"||name==="کیک"||name==="cake")return categoryImages.cake;
+if(id==="takeaway"||name==="لیوان تیک اوی"||name==="لیوان تیک‌اوی"||name==="تیک اوی"||name==="تیک‌اوی"||name==="takeaway")return categoryImages.takeaway;
 
-
-    const id =
-        String(section.id || "")
-            .trim()
-            .toLowerCase();
-
-
-    const name =
-        String(section.name || "")
-            .trim()
-            .toLowerCase();
-
-
-    if(
-        id === "breakfast" ||
-        name === "صبحانه" ||
-        name === "breakfast"
-    ){
-
-        return categoryImages.breakfast;
-
-    }
-
-
-    if(
-        id === "food" ||
-        name === "شام" ||
-        name === "غذا" ||
-        name === "food"
-    ){
-
-        return categoryImages.food;
-
-    }
-
-
-    if(
-        id === "salad" ||
-        name === "سالاد" ||
-        name === "salad"
-    ){
-
-        return categoryImages.salad;
-
-    }
-
-
-    if(
-        id === "hot" ||
-        name === "نوشیدنی گرم" ||
-        name === "نوشیدنی گذم" ||
-        name === "hot"
-    ){
-
-        return categoryImages.hot;
-
-    }
-
-
-    if(
-        id === "cold" ||
-        name === "نوشیدنی سرد" ||
-        name === "cold"
-    ){
-
-        return categoryImages.cold;
-
-    }
-
-
-    if(
-        id === "cake" ||
-        name === "کیک" ||
-        name === "cake"
-    ){
-
-        return categoryImages.cake;
-
-    }
-
-
-    if(
-        id === "takeaway" ||
-        name === "لیوان تیک اوی" ||
-        name === "لیوان تیک‌اوی" ||
-        name === "تیک اوی" ||
-        name === "تیک‌اوی" ||
-        name === "takeaway"
-    ){
-
-        return categoryImages.takeaway;
-
-    }
-
-
-    return "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80";
-
+return "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80";
 }
-
 
 /* ==========================================
    RENDER CATEGORIES
 ========================================== */
-
 function renderCategories(){
+const container=document.getElementById("categories");
+const mains=getMainSections();
 
-    const container =
-        document.getElementById("categories");
-
-
-    const mains =
-        getMainSections();
-
-
-    if(!mains.length){
-
-        container.innerHTML = `
-
-            <div class="empty">
-                منویی برای نمایش وجود ندارد.
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    container.innerHTML = "";
-
-
-    mains.forEach(main => {
-
-        const card =
-            document.createElement("div");
-
-
-        card.className =
-            "category-card";
-
-
-        card.dataset.id =
-            String(main.id);
-
-
-        card.innerHTML = `
-
-            <img
-                src="${getCategoryImage(main)}"
-                alt="${escapeHTML(main.name)}"
-                loading="lazy"
-            >
-
-            <div class="category-name">
-                ${escapeHTML(main.name)}
-            </div>
-
-        `;
-
-
-        card.addEventListener(
-            "click",
-            function(){
-
-                openCategory(
-                    this.dataset.id
-                );
-
-            }
-        );
-
-
-        container.appendChild(card);
-
-    });
-
+if(!mains.length){
+container.innerHTML='<div class="empty">منویی برای نمایش وجود ندارد.</div>';
+return;
 }
 
+container.innerHTML="";
+mains.forEach(main=>{
+const card=document.createElement("div");
+card.className="category-card";
+card.dataset.id=String(main.id);
+card.innerHTML=`
+<img src="${getCategoryImage(main)}" alt="${escapeHTML(main.name)}" loading="lazy">
+<div class="category-name">${escapeHTML(main.name)}</div>`;
+card.addEventListener("click",function(){openCategory(this.dataset.id);});
+container.appendChild(card);
+});
+}
 
 /* ==========================================
-   OPEN CATEGORY
+   CATEGORY MODAL
 ========================================== */
-
 function openCategory(id){
+const main=menuSections.find(section=>String(section.id)===String(id));
+if(!main)return;
 
-    const main =
-        menuSections.find(section =>
-            String(section.id)
-            ===
-            String(id)
-        );
+currentCategory=main;
+const children=getChildren(main);
+document.getElementById("modalCategoryTitle").textContent=main.name;
+const subTabs=document.getElementById("subTabs");
 
+if(children.length){
+subTabs.innerHTML=children.map((child,index)=>`
+<button class="sub-tab ${index===0?"active":""}" data-sub-id="${escapeHTML(child.id)}">${escapeHTML(child.name)}</button>`).join("");
 
-    if(!main)
-        return;
-
-
-    currentCategory =
-        main;
-
-
-    const children =
-        getChildren(main);
-
-
-    document
-        .getElementById("modalCategoryTitle")
-        .textContent =
-        main.name;
-
-
-    const subTabs =
-        document.getElementById("subTabs");
-
-
-    if(children.length){
-
-        subTabs.innerHTML =
-            children.map((child,index) => `
-
-                <button
-                    class="sub-tab ${index === 0 ? "active" : ""}"
-                    data-sub-id="${escapeHTML(child.id)}"
-                >
-                    ${escapeHTML(child.name)}
-                </button>
-
-            `).join("");
-
-
-        subTabs
-            .querySelectorAll(".sub-tab")
-            .forEach(button => {
-
-                button.addEventListener(
-                    "click",
-                    function(){
-
-                        selectSubcategory(
-                            this.dataset.subId
-                        );
-
-                    }
-                );
-
-            });
-
-
-        currentSubcategory =
-            children[0];
-
-
-        renderModalProducts();
-
-
-    }else{
-
-        subTabs.innerHTML = "";
-
-        currentSubcategory = null;
-
-        renderModalProducts();
-
-    }
-
-
-    document
-        .getElementById("categoryModal")
-        .classList.add("open");
-
-
-    document.body.classList.add("modal-open");
-
+subTabs.querySelectorAll(".sub-tab").forEach(button=>{
+button.addEventListener("click",function(){selectSubcategory(this.dataset.subId);});
+});
+currentSubcategory=children[0];
+}else{
+subTabs.innerHTML="";
+currentSubcategory=null;
 }
 
-
-/* ==========================================
-   SELECT SUBCATEGORY
-========================================== */
+renderModalProducts();
+document.getElementById("categoryModal").classList.add("open");
+document.body.classList.add("modal-open");
+}
 
 function selectSubcategory(id){
+const children=getChildren(currentCategory);
+currentSubcategory=children.find(child=>String(child.id)===String(id));
 
-    const children =
-        getChildren(currentCategory);
-
-
-    currentSubcategory =
-        children.find(child =>
-            String(child.id)
-            ===
-            String(id)
-        );
-
-
-    document
-        .querySelectorAll("#subTabs .sub-tab")
-        .forEach(button => {
-
-            button.classList.toggle(
-                "active",
-                String(button.dataset.subId)
-                ===
-                String(id)
-            );
-
-        });
-
-
-    renderModalProducts();
-
+document.querySelectorAll("#subTabs .sub-tab").forEach(button=>{
+button.classList.toggle("active",String(button.dataset.subId)===String(id));
+});
+renderModalProducts();
 }
-
-
-/* ==========================================
-   RENDER MODAL PRODUCTS
-========================================== */
 
 function renderModalProducts(){
-
-    const container =
-        document.getElementById("modalProducts");
-
-
-    if(!currentCategory){
-
-        container.innerHTML = `
-
-            <div class="empty">
-                آیتمی در این بخش وجود ندارد.
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    let items = [];
-
-
-    if(currentSubcategory){
-
-        items =
-            menuItems.filter(item => {
-
-                const categoryMatch =
-                    matchesSectionValue(
-                        item.category,
-                        currentCategory
-                    );
-
-
-                const subcategoryMatch =
-                    matchesSectionValue(
-                        item.subcategory,
-                        currentSubcategory
-                    );
-
-
-                return (
-                    categoryMatch &&
-                    subcategoryMatch
-                );
-
-            });
-
-
-    }else{
-
-        items =
-            menuItems.filter(item => {
-
-                return matchesSectionValue(
-                    item.category,
-                    currentCategory
-                );
-
-            });
-
-    }
-
-
-    renderProductList(
-        container,
-        items
-    );
-
+const container=document.getElementById("modalProducts");
+if(!currentCategory){
+container.innerHTML='<div class="empty">آیتمی در این بخش وجود ندارد.</div>';
+return;
 }
 
-
-/* ==========================================
-   PRODUCT LIST
-========================================== */
-
-function renderProductList(
-    container,
-    items
-){
-
-    if(!items.length){
-
-        container.innerHTML = `
-
-            <div class="empty">
-                آیتمی در این بخش وجود ندارد.
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    container.innerHTML =
-        items.map(item => `
-
-            <div class="product-card">
-
-                <div>
-
-                    <div class="product-name">
-                        ${escapeHTML(item.name)}
-                    </div>
-
-
-                    ${
-                        item.description
-                        ?
-                        `
-                        <div class="product-description">
-                            ${escapeHTML(item.description)}
-                        </div>
-                        `
-                        :
-                        ""
-                    }
-
-                </div>
-
-
-                <div class="product-bottom">
-
-                    <div class="price">
-                        ${formatPrice(item.price)}
-                    </div>
-
-
-                    <button
-                        type="button"
-                        class="add-btn"
-                        data-item-id="${escapeHTML(item.id)}"
-                    >
-                        افزودن
-                    </button>
-
-                </div>
-
-            </div>
-
-        `).join("");
-
-
-    container
-        .querySelectorAll(".add-btn")
-        .forEach(button => {
-
-            button.addEventListener(
-                "click",
-                function(){
-
-                    addItem(
-                        this.dataset.itemId
-                    );
-
-                }
-            );
-
-        });
-
+let items=[];
+if(currentSubcategory){
+items=menuItems.filter(item=>
+matchesSectionValue(item.category,currentCategory)&&
+matchesSectionValue(item.subcategory,currentSubcategory)
+);
+}else{
+items=menuItems.filter(item=>matchesSectionValue(item.category,currentCategory));
+}
+renderProductList(container,items);
 }
 
+function renderProductList(container,items){
+if(!items.length){
+container.innerHTML='<div class="empty">آیتمی در این بخش وجود ندارد.</div>';
+return;
+}
 
-/* ==========================================
-   CLOSE CATEGORY
-========================================== */
+container.innerHTML=items.map(item=>`
+<div class="product-card">
+<div>
+<div class="product-name">${escapeHTML(item.name)}</div>
+${item.description?`<div class="product-description">${escapeHTML(item.description)}</div>`:""}
+</div>
+<div class="product-bottom">
+<div class="price">${formatPrice(item.price)}</div>
+<button type="button" class="add-btn" data-item-id="${escapeHTML(item.id)}">افزودن</button>
+</div>
+</div>`).join("");
+
+container.querySelectorAll(".add-btn").forEach(button=>{
+button.addEventListener("click",function(){addItem(this.dataset.itemId);});
+});
+}
 
 function closeCategory(){
-
-    document
-        .getElementById("categoryModal")
-        .classList.remove("open");
-
-
-    document.body.classList.remove(
-        "modal-open"
-    );
-
+document.getElementById("categoryModal").classList.remove("open");
+document.body.classList.remove("modal-open");
 }
 
-
-document
-    .getElementById("closeCategory")
-    .addEventListener(
-        "click",
-        closeCategory
-    );
-
-
-document
-    .getElementById("categoryModal")
-    .addEventListener(
-        "click",
-        function(e){
-
-            if(e.target === this)
-                closeCategory();
-
-        }
-    );
-
+document.getElementById("closeCategory").addEventListener("click",closeCategory);
+document.getElementById("categoryModal").addEventListener("click",function(e){
+if(e.target===this)closeCategory();
+});
 
 /* ==========================================
    SEARCH
 ========================================== */
-
 function openSearch(){
-
-    document
-        .getElementById("searchModal")
-        .classList.add("open");
-
-
-    document.body.classList.add(
-        "modal-open"
-    );
-
-
-    setTimeout(() => {
-
-        document
-            .getElementById("searchInput")
-            .focus();
-
-    },150);
-
+document.getElementById("searchModal").classList.add("open");
+document.body.classList.add("modal-open");
+setTimeout(()=>document.getElementById("searchInput").focus(),150);
 }
-
 
 function closeSearch(){
-
-    document
-        .getElementById("searchModal")
-        .classList.remove("open");
-
-
-    document.body.classList.remove(
-        "modal-open"
-    );
-
+document.getElementById("searchModal").classList.remove("open");
+document.body.classList.remove("modal-open");
 }
 
-
-document
-    .getElementById("openSearch2")
-    .addEventListener(
-        "click",
-        openSearch
-    );
-
-
-document
-    .getElementById("closeSearch")
-    .addEventListener(
-        "click",
-        closeSearch
-    );
-
-
-document
-    .getElementById("searchModal")
-    .addEventListener(
-        "click",
-        function(e){
-
-            if(e.target === this)
-                closeSearch();
-
-        }
-    );
-
-
-document
-    .getElementById("searchInput")
-    .addEventListener(
-        "input",
-        function(){
-
-            renderSearchResults(
-                this.value.trim()
-            );
-
-        }
-    );
-
-
-/* ==========================================
-   SEARCH RESULTS
-========================================== */
+document.getElementById("openSearch2").addEventListener("click",openSearch);
+document.getElementById("closeSearch").addEventListener("click",closeSearch);
+document.getElementById("searchModal").addEventListener("click",function(e){
+if(e.target===this)closeSearch();
+});
+document.getElementById("searchInput").addEventListener("input",function(){
+renderSearchResults(this.value.trim());
+});
 
 function renderSearchResults(query){
-
-    const container =
-        document.getElementById(
-            "searchResults"
-        );
-
-
-    if(!query){
-
-        container.innerHTML = `
-
-            <div class="empty">
-                نام آیتم مورد نظر را جستجو کنید.
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    const q =
-        normalizeValue(query);
-
-
-    const results =
-        menuItems.filter(item => {
-
-            const text = [
-
-                item.name,
-
-                item.description,
-
-                item.category,
-
-                item.subcategory
-
-            ]
-            .filter(Boolean)
-            .join(" ");
-
-
-            return normalizeValue(text)
-                .includes(q);
-
-        });
-
-
-    if(!results.length){
-
-        container.innerHTML = `
-
-            <div class="empty">
-                موردی پیدا نشد.
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    renderProductList(
-        container,
-        results
-    );
-
+const container=document.getElementById("searchResults");
+if(!query){
+container.innerHTML='<div class="empty">نام آیتم مورد نظر را جستجو کنید.</div>';
+return;
 }
 
+const q=normalizeValue(query);
+const results=menuItems.filter(item=>{
+const text=[item.name,item.description,item.category,item.subcategory].filter(Boolean).join(" ");
+return normalizeValue(text).includes(q);
+});
+
+if(!results.length){
+container.innerHTML='<div class="empty">موردی پیدا نشد.</div>';
+return;
+}
+renderProductList(container,results);
+}
 
 /* ==========================================
    CART
 ========================================== */
-
 function addItem(id){
+const item=menuItems.find(product=>String(product.id)===String(id));
+if(!item)return;
 
-    const item =
-        menuItems.find(product =>
-            String(product.id) ===
-            String(id)
-        );
-
-
-    if(!item)
-        return;
-
-
-    const existingIndex =
-        cart.findIndex(product =>
-            String(product.id) ===
-            String(id)
-        );
-
-
-    if(existingIndex !== -1){
-
-        cart[existingIndex].qty =
-            Number(cart[existingIndex].qty || 0) + 1;
-
-    }else{
-
-        cart.push({
-
-            ...item,
-
-            qty:1
-
-        });
-
-    }
-
-
-    updateCart();
-
-    showAddToast();
-
+const existingIndex=cart.findIndex(product=>String(product.id)===String(id));
+if(existingIndex!==-1){
+cart[existingIndex].qty=Number(cart[existingIndex].qty||0)+1;
+}else{
+cart.push({...item,qty:1});
 }
-
-
-/* ==========================================
-   UPDATE CART
-========================================== */
+updateCart();
+showAddToast();
+}
 
 function updateCart(){
+const count=cart.reduce((sum,item)=>sum+Number(item.qty||0),0);
+document.getElementById("cartCount").textContent=count.toLocaleString("fa-IR");
 
-    /*
-        تعداد کل آیتم‌های سبد
-    */
+const container=document.getElementById("cartItems");
+if(!cart.length){
+container.innerHTML='<div class="empty">سبد سفارش خالی است.</div>';
+}else{
+container.innerHTML=cart.map(item=>`
+<div class="cart-item">
+<div>
+<div class="cart-item-name">${escapeHTML(item.name)}</div>
+<div class="cart-item-price">${formatPrice(item.price)}</div>
+</div>
+<div class="qty">
+<button type="button" data-id="${escapeHTML(item.id)}" data-change="1">+</button>
+<span>${Number(item.qty||0).toLocaleString("fa-IR")}</span>
+<button type="button" data-id="${escapeHTML(item.id)}" data-change="-1">−</button>
+</div>
+</div>`).join("");
 
-    const count =
-        cart.reduce(
-            (sum,item) =>
-                sum + Number(item.qty || 0),
-            0
-        );
-
-
-    document
-        .getElementById("cartCount")
-        .textContent =
-        count.toLocaleString("fa-IR");
-
-
-    /*
-        نمایش کامل سبد
-    */
-
-    const container =
-        document.getElementById(
-            "cartItems"
-        );
-
-
-    if(!cart.length){
-
-        container.innerHTML = `
-
-            <div class="empty">
-                سبد سفارش خالی است.
-            </div>
-
-        `;
-
-    }else{
-
-        container.innerHTML =
-            cart.map(item => `
-
-                <div class="cart-item">
-
-                    <div>
-
-                        <div class="cart-item-name">
-                            ${escapeHTML(item.name)}
-                        </div>
-
-
-                        <div class="cart-item-price">
-                            ${formatPrice(item.price)}
-                        </div>
-
-                    </div>
-
-
-                    <div class="qty">
-
-                        <button
-                            type="button"
-                            data-id="${escapeHTML(item.id)}"
-                            data-change="1"
-                        >
-                            +
-                        </button>
-
-
-                        <span>
-                            ${Number(item.qty || 0).toLocaleString("fa-IR")}
-                        </span>
-
-
-                        <button
-                            type="button"
-                            data-id="${escapeHTML(item.id)}"
-                            data-change="-1"
-                        >
-                            −
-                        </button>
-
-                    </div>
-
-                </div>
-
-            `).join("");
-
-
-        container
-            .querySelectorAll(".qty button")
-            .forEach(button => {
-
-                button.addEventListener(
-                    "click",
-                    function(){
-
-                        changeQty(
-                            this.dataset.id,
-                            Number(
-                                this.dataset.change
-                            )
-                        );
-
-                    }
-                );
-
-            });
-
-    }
-
-
-    /*
-        محاسبه مبلغ کل
-    */
-
-    const total =
-        cart.reduce(
-            (sum,item) => {
-
-                const price =
-                    Number(item.price || 0);
-
-                const qty =
-                    Number(item.qty || 0);
-
-                return sum + (price * qty);
-
-            },
-            0
-        );
-
-
-    document
-        .getElementById("cartTotal")
-        .textContent =
-        formatPrice(total);
-
+container.querySelectorAll(".qty button").forEach(button=>{
+button.addEventListener("click",function(){
+changeQty(this.dataset.id,Number(this.dataset.change));
+});
+});
 }
 
-
-/* ==========================================
-   CHANGE QTY
-========================================== */
-
-function changeQty(
-    id,
-    amount
-){
-
-    const index =
-        cart.findIndex(product =>
-            String(product.id) ===
-            String(id)
-        );
-
-
-    if(index === -1)
-        return;
-
-
-    cart[index].qty =
-        Number(cart[index].qty || 0)
-        +
-        Number(amount);
-
-
-    if(cart[index].qty <= 0){
-
-        cart.splice(
-            index,
-            1
-        );
-
-    }
-
-
-    updateCart();
-
+const total=cart.reduce((sum,item)=>sum+Number(item.price||0)*Number(item.qty||0),0);
+document.getElementById("cartTotal").textContent=formatPrice(total);
 }
 
+function changeQty(id,amount){
+const index=cart.findIndex(product=>String(product.id)===String(id));
+if(index===-1)return;
+cart[index].qty=Number(cart[index].qty||0)+Number(amount);
+if(cart[index].qty<=0)cart.splice(index,1);
+updateCart();
+}
 
-/* ==========================================
-   CART OPEN / CLOSE
-========================================== */
-
-document
-    .getElementById("cartToggle")
-    .addEventListener(
-        "click",
-        function(){
-
-            document
-                .getElementById("cartPanel")
-                .classList.toggle("open");
-
-        }
-    );
-
-
-document
-    .getElementById("cartClose")
-    .addEventListener(
-        "click",
-        function(){
-
-            document
-                .getElementById("cartPanel")
-                .classList.remove("open");
-
-        }
-    );
-
-
-/* ==========================================
-   TOAST
-========================================== */
+document.getElementById("cartToggle").addEventListener("click",()=>{
+document.getElementById("cartPanel").classList.toggle("open");
+});
+document.getElementById("cartClose").addEventListener("click",()=>{
+document.getElementById("cartPanel").classList.remove("open");
+});
 
 let toastTimer;
-
-
 function showAddToast(){
-
-    const toast =
-        document.getElementById(
-            "addToast"
-        );
-
-
-    toast.classList.add("show");
-
-
-    clearTimeout(
-        toastTimer
-    );
-
-
-    toastTimer =
-        setTimeout(
-            () => {
-
-                toast.classList.remove(
-                    "show"
-                );
-
-            },
-            1800
-        );
-
+const toast=document.getElementById("addToast");
+toast.textContent="به سبد سفارش اضافه شد";
+toast.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>toast.classList.remove("show"),1800);
 }
-
 
 /* ==========================================
    SUBMIT ORDER
+   Guest orders remain unchanged.
+   Logged-in member orders get customer_id.
 ========================================== */
-
 async function submitOrder(){
-
-    if(!cart.length){
-
-        alert(
-            "سبد سفارش خالی است."
-        );
-
-        return;
-
-    }
-
-
-    const table =
-        document
-            .getElementById("tableNumber")
-            .value
-            .trim();
-
-
-    if(!table){
-
-        alert(
-            "لطفاً شماره میز را وارد کنید."
-        );
-
-        return;
-
-    }
-
-
-    const total =
-        cart.reduce(
-            (sum,item) =>
-                sum +
-                Number(item.price || 0) *
-                Number(item.qty || 0),
-            0
-        );
-
-
-    const orderItems =
-        cart.map(item => ({
-
-            id:item.id,
-
-            name:item.name,
-
-            price:item.price,
-
-            qty:Number(item.qty || 0)
-
-        }));
-
-
-    const button =
-        document.getElementById(
-            "orderBtn"
-        );
-
-
-    button.disabled = true;
-
-    button.textContent =
-        "در حال ثبت سفارش...";
-
-
-    try{
-
-        const {error} =
-            await supabaseClient
-                .from("orders")
-                .insert({
-
-                    table_number:table,
-
-                    items:orderItems,
-
-                    total_price:total,
-
-                    status:"new"
-
-                });
-
-
-        if(error)
-            throw error;
-
-
-        alert(
-            "سفارش شما با موفقیت ثبت شد."
-        );
-
-
-        cart = [];
-
-
-        document
-            .getElementById(
-                "tableNumber"
-            )
-            .value = "";
-
-
-        updateCart();
-
-
-        document
-            .getElementById(
-                "cartPanel"
-            )
-            .classList.remove(
-                "open"
-            );
-
-
-    }catch(error){
-
-        console.error(error);
-
-
-        alert(
-            "ثبت سفارش انجام نشد. دوباره تلاش کنید."
-        );
-
-    }
-
-
-    button.disabled = false;
-
-    button.textContent =
-        "ثبت سفارش";
-
+if(!cart.length){
+alert("سبد سفارش خالی است.");
+return;
 }
 
+const table=document.getElementById("tableNumber").value.trim();
+if(!table){
+alert("لطفاً شماره میز را وارد کنید.");
+return;
+}
 
-document
-    .getElementById("orderBtn")
-    .addEventListener(
-        "click",
-        submitOrder
-    );
+const total=cart.reduce((sum,item)=>sum+Number(item.price||0)*Number(item.qty||0),0);
+const orderItems=cart.map(item=>({
+id:item.id,
+name:item.name,
+price:item.price,
+qty:Number(item.qty||0)
+}));
 
+const button=document.getElementById("orderBtn");
+button.disabled=true;
+button.textContent="در حال ثبت سفارش...";
+
+try{
+const {data:sessionData}=await supabaseClient.auth.getSession();
+const orderPayload={
+table_number:table,
+items:orderItems,
+total_price:total,
+status:"new"
+};
+
+if(sessionData?.session?.user?.id){
+orderPayload.customer_id=sessionData.session.user.id;
+}
+
+const {error}=await supabaseClient.from("orders").insert(orderPayload);
+if(error)throw error;
+
+alert("سفارش شما با موفقیت ثبت شد.");
+
+cart=[];
+document.getElementById("tableNumber").value="";
+updateCart();
+document.getElementById("cartPanel").classList.remove("open");
+
+if(sessionData?.session?.user?.id){
+loadMemberDashboard();
+}
+}catch(error){
+console.error(error);
+alert("ثبت سفارش انجام نشد. دوباره تلاش کنید.");
+}
+
+button.disabled=false;
+button.textContent="ثبت سفارش";
+}
+
+document.getElementById("orderBtn").addEventListener("click",submitOrder);
+
+/* ==========================================
+   HAYAT CLUB - AUTH UI
+========================================== */
+function showClubMessage(message,type="error"){
+const box=document.getElementById("clubMessage");
+box.textContent=message;
+box.className="club-message show "+type;
+}
+
+function clearClubMessage(){
+const box=document.getElementById("clubMessage");
+box.textContent="";
+box.className="club-message";
+}
+
+function setClubTab(tab){
+clearClubMessage();
+const login=document.getElementById("clubLoginForm");
+const register=document.getElementById("clubRegisterForm");
+
+const loginActive=tab==="login";
+login.hidden=!loginActive;
+register.hidden=loginActive;
+
+document.getElementById("showLoginTab").classList.toggle("active",loginActive);
+document.getElementById("showRegisterTab").classList.toggle("active",!loginActive);
+}
+
+document.getElementById("showLoginTab").addEventListener("click",()=>setClubTab("login"));
+document.getElementById("showRegisterTab").addEventListener("click",()=>setClubTab("register"));
+
+function openClubModal(){
+document.getElementById("clubModal").classList.add("open");
+document.body.classList.add("modal-open");
+clearClubMessage();
+}
+
+function closeClubModal(){
+document.getElementById("clubModal").classList.remove("open");
+document.body.classList.remove("modal-open");
+}
+
+document.getElementById("openClub").addEventListener("click",openClubModal);
+document.getElementById("closeClub").addEventListener("click",closeClubModal);
+document.getElementById("clubModal").addEventListener("click",function(e){
+if(e.target===this)closeClubModal();
+});
+
+/* ==========================================
+   CALL CLUB EDGE FUNCTION
+========================================== */
+async function callClubAuth(payload){
+const response=await fetch(CLUB_AUTH_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":SUPABASE_KEY
+},
+body:JSON.stringify(payload)
+});
+
+let result={};
+try{
+result=await response.json();
+}catch(e){
+throw new Error("پاسخ سرور قابل خواندن نیست.");
+}
+
+if(!response.ok||!result.success){
+throw new Error(result.error||"عملیات انجام نشد.");
+}
+return result;
+}
+
+async function applyClubSession(result){
+if(!result.session?.access_token||!result.session?.refresh_token){
+throw new Error("ورود انجام شد اما اطلاعات نشست دریافت نشد. دوباره وارد شوید.");
+}
+
+const {error}=await supabaseClient.auth.setSession({
+access_token:result.session.access_token,
+refresh_token:result.session.refresh_token
+});
+
+if(error)throw error;
+currentMember=result.user||null;
+await updateClubInterface();
+}
+
+/* ==========================================
+   REGISTER
+========================================== */
+document.getElementById("clubRegisterForm").addEventListener("submit",async function(e){
+e.preventDefault();
+clearClubMessage();
+
+const button=this.querySelector("button[type='submit']");
+const fullName=document.getElementById("registerFullName").value.trim();
+const phone=document.getElementById("registerPhone").value.trim();
+const username=document.getElementById("registerUsername").value.trim().toLowerCase();
+const password=document.getElementById("registerPassword").value;
+
+if(!/^[a-zA-Z0-9_]{4,20}$/.test(username)){
+showClubMessage("نام کاربری باید ۴ تا ۲۰ کاراکتر انگلیسی، عدد یا زیرخط باشد.");
+return;
+}
+if(password.length<8){
+showClubMessage("رمز عبور باید حداقل ۸ کاراکتر باشد.");
+return;
+}
+
+button.disabled=true;
+button.textContent="در حال ساخت حساب...";
+
+try{
+const result=await callClubAuth({
+action:"register",
+full_name:fullName,
+phone,
+username,
+password
+});
+
+await applyClubSession(result);
+showClubMessage("عضویت شما با موفقیت انجام شد.","success");
+}catch(error){
+console.error(error);
+showClubMessage(error.message||"ثبت‌نام انجام نشد.");
+}finally{
+button.disabled=false;
+button.textContent="ساخت حساب کاربری";
+}
+});
+
+/* ==========================================
+   LOGIN
+========================================== */
+document.getElementById("clubLoginForm").addEventListener("submit",async function(e){
+e.preventDefault();
+clearClubMessage();
+
+const button=this.querySelector("button[type='submit']");
+const username=document.getElementById("loginUsername").value.trim().toLowerCase();
+const password=document.getElementById("loginPassword").value;
+
+button.disabled=true;
+button.textContent="در حال ورود...";
+
+try{
+const result=await callClubAuth({
+action:"login",
+username,
+password
+});
+
+await applyClubSession(result);
+showClubMessage("با موفقیت وارد حساب خود شدی.","success");
+}catch(error){
+console.error(error);
+showClubMessage(error.message||"ورود انجام نشد.");
+}finally{
+button.disabled=false;
+button.textContent="ورود به حساب";
+}
+});
+
+/* ==========================================
+   CLUB DASHBOARD
+========================================== */
+async function updateClubInterface(){
+const {data,error}=await supabaseClient.auth.getSession();
+if(error)console.error(error);
+
+const session=data?.session;
+const authArea=document.getElementById("clubAuthArea");
+const dashboard=document.getElementById("clubDashboard");
+const cardSubtitle=document.getElementById("clubCardSubtitle");
+const cardUser=document.getElementById("clubCardUser");
+const cardAction=document.getElementById("clubCardAction");
+
+if(!session?.user){
+currentMember=null;
+authArea.style.display="block";
+dashboard.style.display="none";
+cardSubtitle.textContent="باشگاه مشتریان حیات | عضویت و دریافت امتیاز";
+cardUser.hidden=true;
+cardAction.textContent="ورود / عضویت ←";
+return;
+}
+
+authArea.style.display="none";
+dashboard.style.display="block";
+cardSubtitle.textContent="عضو باشگاه مشتریان حیات";
+cardUser.hidden=false;
+cardUser.innerHTML="وضعیت: <strong>عضو واردشده</strong>";
+cardAction.textContent="مشاهده حساب ←";
+
+await loadMemberDashboard();
+}
+
+async function loadMemberDashboard(){
+const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+if(sessionError||!sessionData?.session){
+return;
+}
+
+const user=sessionData.session.user;
+
+const [profileResult,pointsResult,ordersResult]=await Promise.all([
+supabaseClient.from("hayat_customers").select("id,full_name,phone,username,created_at").eq("id",user.id).maybeSingle(),
+supabaseClient.from("hayat_points_transactions").select("id,points,reason,created_at").eq("customer_id",user.id).order("created_at",{ascending:false}),
+supabaseClient.from("orders").select("id,table_number,items,total_price,status,created_at").eq("customer_id",user.id).order("created_at",{ascending:false})
+]);
+
+if(profileResult.error)console.error("Profile:",profileResult.error);
+if(pointsResult.error)console.error("Points:",pointsResult.error);
+if(ordersResult.error)console.error("Orders:",ordersResult.error);
+
+const profile=profileResult.data;
+const points=pointsResult.data||[];
+const orders=ordersResult.data||[];
+
+if(!profile){
+showClubMessage("اطلاعات پروفایل پیدا نشد. لطفاً دوباره وارد شوید.");
+return;
+}
+
+currentMember=profile;
+
+const balance=points.reduce((sum,row)=>sum+Number(row.points||0),0);
+
+document.getElementById("memberName").textContent=profile.full_name||"عضو حیات";
+document.getElementById("memberUsername").textContent="@"+(profile.username||"");
+document.getElementById("memberPhone").textContent="شماره موبایل: "+(profile.phone||"ثبت نشده");
+document.getElementById("memberPoints").textContent=formatNumber(balance);
+
+renderMemberOrders(orders);
+renderMemberPoints(points);
+}
+
+function formatDate(value){
+if(!value)return "—";
+const date=new Date(value);
+if(Number.isNaN(date.getTime()))return "—";
+return new Intl.DateTimeFormat("fa-IR",{
+year:"numeric",
+month:"long",
+day:"numeric",
+hour:"2-digit",
+minute:"2-digit"
+}).format(date);
+}
+
+function translateOrderStatus(status){
+const statuses={
+new:"ثبت شده",
+pending:"در انتظار",
+preparing:"در حال آماده‌سازی",
+ready:"آماده",
+completed:"تکمیل شده",
+delivered:"تحویل شده",
+cancelled:"لغو شده"
+};
+return statuses[status]||status||"نامشخص";
+}
+
+function renderMemberOrders(orders){
+const container=document.getElementById("memberOrders");
+
+if(!orders.length){
+container.innerHTML='<div class="empty">هنوز سفارشی برای حساب شما ثبت نشده است.</div>';
+return;
+}
+
+container.innerHTML=orders.map(order=>{
+let items=[];
+try{
+items=Array.isArray(order.items)?order.items:[];
+}catch(e){}
+
+const details=items.map(item=>
+`${escapeHTML(item.name||"آیتم")} × ${formatNumber(item.qty||1)}`
+).join("، ");
+
+return `
+<div class="club-order">
+<div class="club-order-top">
+<span>سفارش #${escapeHTML(order.id)}</span>
+<span class="club-order-total">${formatPrice(order.total_price)}</span>
+</div>
+<div class="club-order-date">${formatDate(order.created_at)}</div>
+<div class="club-order-status">وضعیت: ${escapeHTML(translateOrderStatus(order.status))} | میز: ${escapeHTML(order.table_number||"—")}</div>
+<div class="club-order-items">${details||"جزئیات سفارش ثبت نشده است."}</div>
+</div>`;
+}).join("");
+}
+
+function renderMemberPoints(points){
+const container=document.getElementById("memberPointsHistory");
+
+if(!points.length){
+container.innerHTML='<div class="empty">هنوز امتیازی برای حساب شما ثبت نشده است.</div>';
+return;
+}
+
+container.innerHTML=points.map(row=>`
+<div class="club-points-row">
+<div>
+<div>${escapeHTML(row.reason||"تغییر امتیاز")}</div>
+<div style="color:#666;font-size:9px;margin-top:4px">${formatDate(row.created_at)}</div>
+</div>
+<strong>${Number(row.points)>0?"+":""}${formatNumber(row.points)}</strong>
+</div>
+`).join("");
+}
+
+document.getElementById("refreshClub").addEventListener("click",async()=>{
+const button=document.getElementById("refreshClub");
+button.disabled=true;
+button.textContent="در حال به‌روزرسانی...";
+try{
+await loadMemberDashboard();
+showToast("اطلاعات به‌روزرسانی شد.");
+}catch(error){
+console.error(error);
+showToast("دریافت اطلاعات ناموفق بود.");
+}finally{
+button.disabled=false;
+button.textContent="به‌روزرسانی اطلاعات";
+}
+});
+
+document.getElementById("clubLogout").addEventListener("click",async()=>{
+const confirmed=confirm("از حساب باشگاه مشتریان خارج می‌شوی؟");
+if(!confirmed)return;
+
+const {error}=await supabaseClient.auth.signOut();
+if(error){
+console.error(error);
+showToast("خروج انجام نشد.");
+return;
+}
+
+currentMember=null;
+setClubTab("login");
+document.getElementById("clubLoginForm").reset();
+document.getElementById("clubRegisterForm").reset();
+await updateClubInterface();
+showToast("با موفقیت خارج شدی.");
+});
 
 /* ==========================================
    SLIDER
 ========================================== */
+const slides=document.querySelectorAll(".slide");
+const dotsContainer=document.getElementById("sliderDots");
+let currentSlide=0;
 
-const slides =
-    document.querySelectorAll(
-        ".slide"
-    );
-
-
-const dotsContainer =
-    document.getElementById(
-        "sliderDots"
-    );
-
-
-let currentSlide = 0;
-
-
-slides.forEach(
-    (slide,index) => {
-
-        const dot =
-            document.createElement(
-                "button"
-            );
-
-
-        dot.className =
-            "slider-dot"
-            +
-            (
-                index === 0
-                ?
-                " active"
-                :
-                ""
-            );
-
-
-        dot.type = "button";
-
-
-        dot.addEventListener(
-            "click",
-            () => showSlide(index)
-        );
-
-
-        dotsContainer.appendChild(
-            dot
-        );
-
-    }
-);
-
+slides.forEach((slide,index)=>{
+const dot=document.createElement("button");
+dot.className="slider-dot"+(index===0?" active":"");
+dot.type="button";
+dot.addEventListener("click",()=>showSlide(index));
+dotsContainer.appendChild(dot);
+});
 
 function showSlide(index){
-
-    currentSlide = index;
-
-
-    slides.forEach(
-        (slide,i) => {
-
-            slide.classList.toggle(
-                "active",
-                i === index
-            );
-
-        }
-    );
-
-
-    document
-        .querySelectorAll(
-            ".slider-dot"
-        )
-        .forEach(
-            (dot,i) => {
-
-                dot.classList.toggle(
-                    "active",
-                    i === index
-                );
-
-            }
-        );
-
+currentSlide=index;
+slides.forEach((slide,i)=>slide.classList.toggle("active",i===index));
+document.querySelectorAll(".slider-dot").forEach((dot,i)=>dot.classList.toggle("active",i===index));
 }
 
-
-setInterval(
-    () => {
-
-        showSlide(
-            (
-                currentSlide + 1
-            )
-            %
-            slides.length
-        );
-
-    },
-    4000
-);
-
+setInterval(()=>{
+showSlide((currentSlide+1)%slides.length);
+},4000);
 
 /* ==========================================
    ESC
 ========================================== */
+document.addEventListener("keydown",function(e){
+if(e.key!=="Escape")return;
+closeCategory();
+closeSearch();
+closeClubModal();
+document.getElementById("cartPanel").classList.remove("open");
+});
 
-document.addEventListener(
-    "keydown",
-    function(e){
-
-        if(e.key !== "Escape")
-            return;
-
-
-        closeCategory();
-
-        closeSearch();
-
-
-        document
-            .getElementById(
-                "cartPanel"
-            )
-            .classList.remove(
-                "open"
-            );
-
-    }
-);
-
+/* ==========================================
+   AUTH SESSION LISTENER
+========================================== */
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+if(event==="SIGNED_IN"||event==="SIGNED_OUT"||event==="TOKEN_REFRESHED"){
+setTimeout(()=>updateClubInterface(),0);
+}
+});
 
 /* ==========================================
    START
 ========================================== */
+window.addEventListener("load",function(){
+setTimeout(()=>{
+const intro=document.getElementById("intro");
+intro.style.display="none";
+},3400);
 
-window.addEventListener(
-    "load",
-    function(){
-
-        setTimeout(
-            () => {
-
-                const intro =
-                    document.getElementById(
-                        "intro"
-                    );
-
-
-                intro.style.display =
-                    "none";
-
-            },
-            3400
-        );
-
-
-        loadDynamicMenu();
-
-        updateCart();
-
-    }
-);
-
+loadDynamicMenu();
+updateCart();
+updateClubInterface();
+});
 </script>
 
 </body>
