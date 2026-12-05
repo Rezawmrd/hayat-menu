@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -9,9 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{
-    box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
     margin:0;
@@ -122,12 +121,9 @@ body::before{
     font-size:20px;
 }
 
-button{
-    font-family:inherit;
-}
+button{font-family:inherit}
 
-.refresh,
-.logout{
+.refresh,.logout{
     background:#151515;
     padding:10px 16px;
     border-radius:9px;
@@ -180,21 +176,10 @@ button{
     padding:16px;
 }
 
-.order.new{
-    border-right:3px solid #d4af37;
-}
-
-.order.preparing{
-    border-right:3px solid #3498db;
-}
-
-.order.ready{
-    border-right:3px solid #2ecc71;
-}
-
-.order.cancelled{
-    border-right:3px solid #e74c3c;
-}
+.order.new{border-right:3px solid #d4af37}
+.order.preparing{border-right:3px solid #3498db}
+.order.ready{border-right:3px solid #2ecc71}
+.order.cancelled{border-right:3px solid #e74c3c}
 
 .order-head{
     display:flex;
@@ -231,9 +216,7 @@ button{
     padding:8px 0;
 }
 
-.item-price{
-    white-space:nowrap;
-}
+.item-price{white-space:nowrap}
 
 .total{
     display:flex;
@@ -241,9 +224,7 @@ button{
     font-size:17px;
 }
 
-.total strong{
-    color:#d4af37;
-}
+.total strong{color:#d4af37}
 
 .order-actions{
     display:flex;
@@ -269,8 +250,7 @@ button{
     color:#d4af37;
 }
 
-.empty,
-.loading{
+.empty,.loading{
     text-align:center;
     padding:50px;
     color:#777;
@@ -290,11 +270,9 @@ button{
     z-index:9999;
 }
 
-.toast.show{
-    opacity:1;
-}
+.toast.show{opacity:1}
 
-/* ================= MENU ================= */
+/* MENU */
 
 .menu-title{
     display:flex;
@@ -342,9 +320,7 @@ button{
     margin-bottom:15px;
 }
 
-.section-card.inactive{
-    opacity:.55;
-}
+.section-card.inactive{opacity:.55}
 
 .section-main{
     display:flex;
@@ -393,9 +369,7 @@ button{
     font-weight:600;
 }
 
-.items-box{
-    margin-top:10px;
-}
+.items-box{margin-top:10px}
 
 .menu-item{
     background:#0d0d0d;
@@ -405,9 +379,7 @@ button{
     margin-top:8px;
 }
 
-.menu-item.inactive{
-    opacity:.5;
-}
+.menu-item.inactive{opacity:.5}
 
 .menu-item-head{
     display:flex;
@@ -416,9 +388,7 @@ button{
     align-items:center;
 }
 
-.menu-item-name{
-    font-weight:600;
-}
+.menu-item-name{font-weight:600}
 
 .menu-item-price{
     color:#d4af37;
@@ -469,11 +439,9 @@ button{
     font-family:inherit;
 }
 
-.add-sub-btn{
-    margin-top:10px;
-}
+.add-sub-btn{margin-top:10px}
 
-/* ================= MODAL ================= */
+/* MODAL */
 
 .modal{
     position:fixed;
@@ -486,9 +454,7 @@ button{
     z-index:5000;
 }
 
-.modal.show{
-    display:flex;
-}
+.modal.show{display:flex}
 
 .modal-box{
     width:min(520px,100%);
@@ -505,9 +471,7 @@ button{
     margin-top:0;
 }
 
-.form-group{
-    margin-bottom:13px;
-}
+.form-group{margin-bottom:13px}
 
 .form-group label{
     display:block;
@@ -546,9 +510,7 @@ button{
     margin-top:18px;
 }
 
-.modal-actions button{
-    flex:1;
-}
+.modal-actions button{flex:1}
 
 .close-btn{
     background:#222;
@@ -559,44 +521,20 @@ button{
     cursor:pointer;
 }
 
-.hidden{
-    display:none !important;
-}
+.hidden{display:none!important}
 
 @media(max-width:600px){
-
-    .container{
-        padding:12px;
-    }
-
-    .main-tabs{
-        gap:6px;
-    }
-
+    .container{padding:12px}
+    .main-tabs{gap:6px}
     .main-tab{
         font-size:13px;
         padding:10px 5px;
     }
-
-    .section-main{
-        align-items:flex-start;
-    }
-
-    .section-actions{
-        width:100%;
-    }
-
-    .section-actions button{
-        flex:1;
-    }
-
-    .menu-item-head{
-        align-items:flex-start;
-    }
-
-    .menu-item-actions button{
-        flex:1;
-    }
+    .section-main{align-items:flex-start}
+    .section-actions{width:100%}
+    .section-actions button{flex:1}
+    .menu-item-head{align-items:flex-start}
+    .menu-item-actions button{flex:1}
 }
 </style>
 </head>
@@ -604,42 +542,26 @@ button{
 <body>
 
 <header class="header">
-
 <img
 class="logo"
 src="file_000000005f7471fdbdd33eefd3f2e476.png"
 >
-
 <h1>HAYAT COMPLEX</h1>
-
-<p>
-پنل مدیریت سفارش‌ها
-</p>
-
+<p>پنل مدیریت سفارش‌ها</p>
 </header>
 
 <main class="container">
 
 <div class="main-tabs">
-
-<button
-class="main-tab active"
-onclick="showPanel('ordersPanel',this)"
->
+<button class="main-tab active" onclick="showPanel('ordersPanel',this)">
 📦 سفارش‌ها
 </button>
-
-<button
-class="main-tab"
-onclick="showPanel('menuPanel',this)"
->
+<button class="main-tab" onclick="showPanel('menuPanel',this)">
 🍽 مدیریت منو
 </button>
-
 </div>
 
-
-<!-- ================= ORDERS ================= -->
+<!-- ORDERS -->
 
 <div id="ordersPanel">
 
@@ -666,134 +588,67 @@ onclick="showPanel('menuPanel',this)"
 
 <div style="display:flex;gap:8px;">
 
-<button
-class="refresh"
-onclick="loadOrders()"
->
+<button class="refresh" onclick="loadOrders()">
 🔄 بروزرسانی
 </button>
 
-<button
-class="logout"
-onclick="logout()"
->
+<button class="logout" onclick="logout()">
 خروج
 </button>
 
 </div>
-
 </div>
-
 
 <div class="filters">
 
-<button
-class="filter active"
-onclick="setFilter('all',this)"
->
-همه
-</button>
-
-<button
-class="filter"
-onclick="setFilter('new',this)"
->
-🟡 جدید
-</button>
-
-<button
-class="filter"
-onclick="setFilter('preparing',this)"
->
-🔵 آماده‌سازی
-</button>
-
-<button
-class="filter"
-onclick="setFilter('ready',this)"
->
-🟢 آماده شد
-</button>
-
-<button
-class="filter"
-onclick="setFilter('cancelled',this)"
->
-🔴 لغو شده
-</button>
+<button class="filter active" onclick="setFilter('all',this)">همه</button>
+<button class="filter" onclick="setFilter('new',this)">🟡 جدید</button>
+<button class="filter" onclick="setFilter('preparing',this)">🔵 آماده‌سازی</button>
+<button class="filter" onclick="setFilter('ready',this)">🟢 آماده شد</button>
+<button class="filter" onclick="setFilter('cancelled',this)">🔴 لغو شده</button>
 
 </div>
-
 
 <div id="orders" class="orders">
-
-<div class="loading">
-در حال دریافت سفارش‌ها...
+<div class="loading">در حال دریافت سفارش‌ها...</div>
 </div>
 
 </div>
 
-</div>
-
-
-<!-- ================= MENU ================= -->
+<!-- MENU -->
 
 <div id="menuPanel" style="display:none">
 
 <div class="menu-title">
+<h2>🍽 مدیریت منو</h2>
 
-<h2>
-🍽 مدیریت منو
-</h2>
-
-<button
-class="gold-btn"
-onclick="openAddMainSectionModal()"
->
+<button class="gold-btn" onclick="openAddMainSectionModal()">
 ➕ افزودن تب اصلی
 </button>
-
 </div>
-
 
 <div id="menuSections">
-
-<div class="loading">
-در حال دریافت بخش‌های منو...
+<div class="loading">در حال دریافت بخش‌های منو...</div>
 </div>
 
 </div>
-
-</div>
-
 
 <div id="toast" class="toast"></div>
 
 </main>
 
-
-<!-- ================= MODAL ================= -->
+<!-- MODAL -->
 
 <div id="modal" class="modal">
-
 <div class="modal-box">
-
-<h3 id="modalTitle">
-مدیریت
-</h3>
-
+<h3 id="modalTitle">مدیریت</h3>
 <div id="modalContent"></div>
-
 </div>
-
 </div>
-
 
 <script>
 
-/* =====================================================
-   SUPABASE
-===================================================== */
+/* SUPABASE */
 
 const SUPABASE_URL =
 "https://lryoqddbyasdtjdrwpvx.supabase.co";
@@ -804,93 +659,63 @@ const SUPABASE_KEY =
 const ADMIN_UID =
 "c7916c81-caaa-4050-bcae-9d0546bebb96";
 
-
 const supabaseClient =
 window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
 
-
-/* =====================================================
-   GLOBAL
-===================================================== */
+/* GLOBAL */
 
 let orders = [];
 let currentFilter = "all";
-
 let menuSections = [];
 let menuItems = [];
 
-
-/* =====================================================
-   ADMIN CHECK
-===================================================== */
+/* ADMIN CHECK */
 
 async function checkAdmin(){
 
-    const {
-        data,
-        error
-    } = await supabaseClient.auth.getSession();
+    const {data,error} =
+        await supabaseClient.auth.getSession();
 
     if(error || !data.session){
-
         window.location.href = "login.html";
-
         return false;
     }
 
     if(data.session.user.id !== ADMIN_UID){
-
         await supabaseClient.auth.signOut();
-
         window.location.href = "login.html";
-
         return false;
     }
 
     return true;
 }
 
-
-/* =====================================================
-   ORDERS
-===================================================== */
+/* ORDERS */
 
 async function loadOrders(){
 
-    if(!await checkAdmin()){
-        return;
-    }
+    if(!await checkAdmin()) return;
 
-    const {
-        data,
-        error
-    } = await supabaseClient
+    const {data,error} =
+        await supabaseClient
         .from("orders")
         .select("*")
-        .order(
-            "created_at",
-            {
-                ascending:false
-            }
-        );
+        .order("created_at",{ascending:false});
 
     if(error){
-
+        console.error(error);
         showToast("❌ دریافت سفارش‌ها انجام نشد");
-
         return;
     }
 
     orders = data || [];
 
     updateStats();
-
     renderOrders();
 }
-
 
 function updateStats(){
 
@@ -898,72 +723,49 @@ function updateStats(){
         orders.length;
 
     document.getElementById("newOrders").innerText =
-        orders.filter(
-            o => o.status === "new"
-        ).length;
+        orders.filter(o => o.status === "new").length;
 
     document.getElementById("preparingOrders").innerText =
-        orders.filter(
-            o => o.status === "preparing"
-        ).length;
+        orders.filter(o => o.status === "preparing").length;
 }
-
 
 function setFilter(filter,btn){
 
     currentFilter = filter;
 
     document.querySelectorAll(".filter")
-        .forEach(
-            b => b.classList.remove("active")
-        );
+    .forEach(b => b.classList.remove("active"));
 
     btn.classList.add("active");
 
     renderOrders();
 }
 
-
 function renderOrders(){
 
-    const container =
-        document.getElementById("orders");
+    const container = document.getElementById("orders");
 
     let list = orders;
 
     if(currentFilter !== "all"){
-
-        list = orders.filter(
-            o => o.status === currentFilter
-        );
+        list = orders.filter(o => o.status === currentFilter);
     }
 
     if(list.length === 0){
-
         container.innerHTML = `
-            <div class="empty">
-                📋 سفارشی وجود ندارد
-            </div>
+            <div class="empty">📋 سفارشی وجود ندارد</div>
         `;
-
         return;
     }
 
     container.innerHTML = "";
 
     list.forEach(order => {
-
-        container.innerHTML +=
-            createOrderHTML(order);
-
+        container.innerHTML += createOrderHTML(order);
     });
 }
 
-
-/* =====================================================
-   ORDER DISPLAY
-   FIX: SUPPORT qty + quantity
-===================================================== */
+/* ORDER DISPLAY */
 
 function createOrderHTML(order){
 
@@ -971,521 +773,389 @@ function createOrderHTML(order){
 
     (order.items || []).forEach(item => {
 
-        const quantity =
-            Number(
-                item.qty ??
-                item.quantity ??
-                1
-            );
+        const quantity = Number(
+            item.qty ?? item.quantity ?? 1
+        );
 
-        const price =
-            Number(item.price || 0);
-
-        const itemTotal =
-            price * quantity;
-
+        const price = Number(item.price || 0);
+        const itemTotal = price * quantity;
 
         items += `
             <div class="item">
-
                 <div>
-
                     ${escapeHTML(item.name)}
-
                     <br>
-
                     <small>
                         تعداد:
                         ${quantity.toLocaleString("fa-IR")}
                     </small>
-
                 </div>
-
                 <div class="item-price">
-
-                    ${formatNumber(itemTotal)}
-                    تومان
-
+                    ${formatNumber(itemTotal)} تومان
                 </div>
-
             </div>
         `;
     });
 
-
     return `
-
-        <div class="order ${order.status}">
+        <div class="order ${escapeHTML(order.status)}">
 
             <div class="order-head">
-
                 <div>
-
                     <span class="order-id">
-                        سفارش #${order.id}
+                        سفارش #${escapeHTML(String(order.id))}
                     </span>
-
                     <br>
-
-                    <small>
-                        ${formatDate(order.created_at)}
-                    </small>
-
+                    <small>${formatDate(order.created_at)}</small>
                 </div>
 
                 <div class="table">
-
                     🪑 میز:
                     ${escapeHTML(order.table_number)}
-
                 </div>
-
             </div>
-
 
             <div class="items">
-
                 ${items}
-
             </div>
-
 
             <div class="total">
-
-                <span>
-                    مبلغ کل
-                </span>
-
+                <span>مبلغ کل</span>
                 <strong>
-
-                    ${formatNumber(order.total_price)}
-                    تومان
-
+                    ${formatNumber(order.total_price)} تومان
                 </strong>
-
             </div>
-
 
             <div class="order-actions">
 
-                <button
-                class="status-btn"
-                onclick="changeStatus(${order.id},'new')"
-                >
+                <button class="status-btn"
+                onclick="changeStatus(${JSON.stringify(order.id)},'new')">
                     🟡 جدید
                 </button>
 
-                <button
-                class="status-btn"
-                onclick="changeStatus(${order.id},'preparing')"
-                >
+                <button class="status-btn"
+                onclick="changeStatus(${JSON.stringify(order.id)},'preparing')">
                     🔵 آماده‌سازی
                 </button>
 
-                <button
-                class="status-btn"
-                onclick="changeStatus(${order.id},'ready')"
-                >
+                <button class="status-btn"
+                onclick="changeStatus(${JSON.stringify(order.id)},'ready')">
                     🟢 آماده شد
                 </button>
 
-                <button
-                class="status-btn"
-                onclick="changeStatus(${order.id},'cancelled')"
-                >
+                <button class="status-btn"
+                onclick="changeStatus(${JSON.stringify(order.id)},'cancelled')">
                     🔴 لغو
                 </button>
 
-                <button
-                class="status-btn"
-                onclick="printInvoice(${order.id})"
-                >
+                <button class="status-btn"
+                onclick="printInvoice(${JSON.stringify(order.id)})">
                     🖨 چاپ فاکتور
                 </button>
 
-                <button
-                class="status-btn"
-                onclick="deleteOrder(${order.id})"
-                >
+                <button class="status-btn"
+                onclick="deleteOrder(${JSON.stringify(order.id)})">
                     🗑 حذف
                 </button>
 
             </div>
-
         </div>
     `;
 }
 
+/* CHANGE STATUS + AUTOMATIC CLUB POINTS */
 
 async function changeStatus(id,status){
 
-    const {
-        error
-    } = await supabaseClient
-        .from("orders")
-        .update({
-            status:status
-        })
-        .eq("id",id);
+    // آماده‌شدن سفارش: ثبت وضعیت و امتیاز در دیتابیس
+    if(status === "ready"){
 
-    if(error){
+        const {data,error} = await supabaseClient.rpc(
+            "hayat_mark_order_ready",
+            {
+                p_order_id:String(id)
+            }
+        );
 
-        showToast("❌ تغییر وضعیت نشد");
+        if(error){
+
+            console.error("HAYAT CLUB POINT ERROR:",error);
+
+            showToast("❌ ثبت آماده‌شدن سفارش انجام نشد");
+
+            return;
+        }
+
+        const order = orders.find(
+            o => String(o.id) === String(id)
+        );
+
+        if(order){
+            order.status = "ready";
+        }
+
+        updateStats();
+        renderOrders();
+
+        if(data?.awarded){
+
+            const points = Number(data.points || 0);
+
+            showToast(
+                `✅ سفارش آماده شد؛ ${formatNumber(points)} امتیاز به مشتری اضافه شد`
+            );
+
+        }else if(data?.message === "سفارش مهمان است"){
+
+            showToast("✅ سفارش آماده شد؛ سفارش مهمان امتیاز ندارد");
+
+        }else{
+
+            showToast("✅ سفارش آماده شد؛ امتیاز قبلاً ثبت شده است");
+
+        }
 
         return;
     }
 
-    let order =
-        orders.find(
-            o => o.id === id
-        );
+    // سایر وضعیت‌ها مثل قبل
+
+    const {error} = await supabaseClient
+        .from("orders")
+        .update({status:status})
+        .eq("id",id);
+
+    if(error){
+
+        console.error(error);
+        showToast("❌ تغییر وضعیت نشد");
+        return;
+    }
+
+    const order = orders.find(
+        o => String(o.id) === String(id)
+    );
 
     if(order){
-
         order.status = status;
     }
 
     updateStats();
-
     renderOrders();
 
     showToast("✅ وضعیت تغییر کرد");
 }
 
+/* DELETE ORDER */
 
 async function deleteOrder(id){
 
-    if(!confirm("حذف این سفارش؟"))
-        return;
+    if(!confirm("حذف این سفارش؟")) return;
 
-    const {
-        error
-    } = await supabaseClient
+    const {error} = await supabaseClient
         .from("orders")
         .delete()
         .eq("id",id);
 
     if(error){
-
+        console.error(error);
         showToast("❌ حذف نشد");
-
         return;
     }
 
-    orders =
-        orders.filter(
-            o => o.id !== id
-        );
+    orders = orders.filter(o => String(o.id) !== String(id));
 
     updateStats();
-
     renderOrders();
 
     showToast("🗑 حذف شد");
 }
 
-
-/* =====================================================
-   MENU SECTIONS
-===================================================== */
+/* MENU SECTIONS */
 
 async function loadMenu(){
 
-    const {
-        data:sections,
-        error:sectionError
-    } = await supabaseClient
+    const {data:sections,error:sectionError} =
+        await supabaseClient
         .from("menu_sections")
         .select("*")
         .order("sort_order",{ascending:true});
 
     if(sectionError){
-
         console.error(sectionError);
-
         showToast("❌ دریافت تب‌های منو انجام نشد");
-
         return;
     }
 
-
-    const {
-        data:items,
-        error:itemError
-    } = await supabaseClient
+    const {data:items,error:itemError} =
+        await supabaseClient
         .from("menu_items")
         .select("*")
         .order("id",{ascending:true});
 
     if(itemError){
-
         console.error(itemError);
-
         showToast("❌ دریافت آیتم‌های منو انجام نشد");
-
         return;
     }
 
-
     menuSections = sections || [];
-
     menuItems = items || [];
 
     renderMenu();
 }
 
-
-/* =====================================================
-   RENDER MENU
-===================================================== */
+/* RENDER MENU */
 
 function renderMenu(){
 
-    const container =
-        document.getElementById("menuSections");
+    const container = document.getElementById("menuSections");
 
-    if(!container)
-        return;
+    if(!container) return;
 
-
-    const mains =
-        menuSections.filter(
-            s => !s.parent_id
-        );
-
+    const mains = menuSections.filter(s => !s.parent_id);
 
     if(mains.length === 0){
-
         container.innerHTML = `
-            <div class="empty">
-                هیچ تب اصلی وجود ندارد.
-            </div>
+            <div class="empty">هیچ تب اصلی وجود ندارد.</div>
         `;
-
         return;
     }
 
-
     container.innerHTML = "";
-
 
     mains.forEach(main => {
 
-        const children =
-            menuSections
-                .filter(
-                    s => s.parent_id === main.id
-                )
-                .sort(
-                    (a,b) =>
-                    Number(a.sort_order || 0) -
-                    Number(b.sort_order || 0)
-                );
-
-
-        const mainItems =
-            menuItems.filter(
-                item =>
-                    item.category === main.name &&
-                    !item.subcategory
+        const children = menuSections
+            .filter(s => s.parent_id === main.id)
+            .sort((a,b) =>
+                Number(a.sort_order || 0) -
+                Number(b.sort_order || 0)
             );
 
+        const mainItems = menuItems.filter(
+            item =>
+                item.category === main.name &&
+                !item.subcategory
+        );
 
         let childrenHTML = "";
 
-
         children.forEach(child => {
 
-            const childItems =
-                menuItems.filter(
-                    item =>
-                        item.category === main.name &&
-                        item.subcategory === child.name
-                );
-
+            const childItems = menuItems.filter(
+                item =>
+                    item.category === main.name &&
+                    item.subcategory === child.name
+            );
 
             childrenHTML += `
-
                 <div class="subsection">
 
                     <div class="subsection-head">
 
                         <div class="sub-name">
-
                             ${escapeHTML(child.name)}
-
-                            ${
-                                child.active
-                                ? ""
-                                : " — غیرفعال"
-                            }
-
+                            ${child.active ? "" : " — غیرفعال"}
                         </div>
-
 
                         <div class="section-actions">
 
-                            <button
-                            class="small-btn"
-                            onclick="editSection('${child.id}')"
-                            >
+                            <button class="small-btn"
+                            onclick="editSection('${child.id}')">
                                 ✏️ ویرایش
                             </button>
 
-                            <button
-                            class="small-btn"
-                            onclick="toggleSection('${child.id}',${child.active})"
-                            >
-                                ${
-                                    child.active
-                                    ? "⏸ غیرفعال"
-                                    : "▶️ فعال"
-                                }
+                            <button class="small-btn"
+                            onclick="toggleSection('${child.id}',${child.active})">
+                                ${child.active ? "⏸ غیرفعال" : "▶️ فعال"}
                             </button>
 
-                            <button
-                            class="small-btn danger-btn"
-                            onclick="deleteSection('${child.id}')"
-                            >
+                            <button class="small-btn danger-btn"
+                            onclick="deleteSection('${child.id}')">
                                 🗑 حذف
                             </button>
 
                         </div>
-
                     </div>
-
 
                     <div class="items-box">
 
-                        ${
-                            renderItemsHTML(
-                                childItems,
-                                main.name,
-                                child.name
-                            )
-                        }
+                        ${renderItemsHTML(childItems,main.name,child.name)}
 
-
-                        <button
-                        class="add-item-btn"
-                        onclick="openAddItemModal('${main.id}','${child.id}')"
-                        >
+                        <button class="add-item-btn"
+                        onclick="openAddItemModal('${main.id}','${child.id}')">
                             ➕ افزودن آیتم به «${escapeHTML(child.name)}»
                         </button>
 
                     </div>
-
                 </div>
             `;
         });
 
-
         container.innerHTML += `
-
             <div class="section-card ${main.active ? "" : "inactive"}">
 
                 <div class="section-main">
 
                     <div>
-
                         <div class="section-name">
-
                             ${escapeHTML(main.name)}
-
-                            ${
-                                main.active
-                                ? ""
-                                : " — غیرفعال"
-                            }
-
+                            ${main.active ? "" : " — غیرفعال"}
                         </div>
 
-
                         <small style="color:#777">
-
                             ${
                                 children.length
                                 ? children.length + " زیرتب"
                                 : "بدون زیرتب"
                             }
-
                         </small>
-
                     </div>
-
 
                     <div class="section-actions">
 
-                        <button
-                        class="dark-btn"
-                        onclick="editSection('${main.id}')"
-                        >
+                        <button class="dark-btn"
+                        onclick="editSection('${main.id}')">
                             ✏️ ویرایش
                         </button>
 
-                        <button
-                        class="dark-btn"
-                        onclick="toggleSection('${main.id}',${main.active})"
-                        >
-                            ${
-                                main.active
-                                ? "⏸ غیرفعال"
-                                : "▶️ فعال"
-                            }
+                        <button class="dark-btn"
+                        onclick="toggleSection('${main.id}',${main.active})">
+                            ${main.active ? "⏸ غیرفعال" : "▶️ فعال"}
                         </button>
 
-                        <button
-                        class="dark-btn"
-                        onclick="openAddSubSectionModal('${main.id}')"
-                        >
+                        <button class="dark-btn"
+                        onclick="openAddSubSectionModal('${main.id}')">
                             ➕ افزودن زیرتب
                         </button>
 
-                        <button
-                        class="dark-btn danger-btn"
-                        onclick="deleteSection('${main.id}')"
-                        >
+                        <button class="dark-btn danger-btn"
+                        onclick="deleteSection('${main.id}')">
                             🗑 حذف
                         </button>
 
                     </div>
-
                 </div>
-
 
                 ${
                     children.length === 0
                     ? `
                         <div class="items-box">
+                            ${renderItemsHTML(mainItems,main.name,"")}
 
-                            ${
-                                renderItemsHTML(
-                                    mainItems,
-                                    main.name,
-                                    ""
-                                )
-                            }
-
-                            <button
-                            class="add-item-btn"
-                            onclick="openAddItemModal('${main.id}','')"
-                            >
+                            <button class="add-item-btn"
+                            onclick="openAddItemModal('${main.id}','')">
                                 ➕ افزودن آیتم به ${escapeHTML(main.name)}
                             </button>
-
                         </div>
                     `
                     : ""
                 }
 
-
                 ${
                     children.length
-                    ? `
-                        <div class="subsections">
-                            ${childrenHTML}
-                        </div>
-                    `
+                    ? `<div class="subsections">${childrenHTML}</div>`
                     : ""
                 }
 
@@ -1494,26 +1164,20 @@ function renderMenu(){
     });
 }
 
-
 function renderItemsHTML(items,mainName,subName){
 
     let html = "";
 
-
     items.forEach(item => {
 
         html += `
-
             <div class="menu-item ${item.active ? "" : "inactive"}">
 
                 <div class="menu-item-head">
 
                     <div>
-
                         <div class="menu-item-name">
-
                             ${escapeHTML(item.name)}
-
                         </div>
 
                         ${
@@ -1525,178 +1189,97 @@ function renderItemsHTML(items,mainName,subName){
                             `
                             : ""
                         }
-
                     </div>
 
-
                     <div class="menu-item-price">
-
-                        ${formatNumber(item.price)}
-                        تومان
-
+                        ${formatNumber(item.price)} تومان
                     </div>
 
                 </div>
 
-
                 <div class="menu-item-actions">
 
-                    <button
-                    class="small-btn"
-                    onclick="editItem(${item.id})"
-                    >
+                    <button class="small-btn"
+                    onclick="editItem(${item.id})">
                         ✏️ ویرایش
                     </button>
 
-                    <button
-                    class="small-btn"
-                    onclick="quickPrice(${item.id},${item.price})"
-                    >
+                    <button class="small-btn"
+                    onclick="quickPrice(${item.id},${item.price})">
                         💰 قیمت
                     </button>
 
-                    <button
-                    class="small-btn"
-                    onclick="toggleItem(${item.id},${item.active})"
-                    >
-                        ${
-                            item.active
-                            ? "⏸ غیرفعال"
-                            : "▶️ فعال"
-                        }
+                    <button class="small-btn"
+                    onclick="toggleItem(${item.id},${item.active})">
+                        ${item.active ? "⏸ غیرفعال" : "▶️ فعال"}
                     </button>
 
-                    <button
-                    class="small-btn danger-btn"
-                    onclick="deleteItem(${item.id})"
-                    >
+                    <button class="small-btn danger-btn"
+                    onclick="deleteItem(${item.id})">
                         🗑 حذف
                     </button>
 
                 </div>
-
             </div>
         `;
     });
 
-
     if(items.length === 0){
-
         html += `
-            <div style="
-                color:#666;
-                padding:10px 2px;
-                font-size:13px;
-            ">
+            <div style="color:#666;padding:10px 2px;font-size:13px">
                 هنوز آیتمی در این بخش وجود ندارد.
             </div>
         `;
     }
 
-
     return html;
 }
 
-
-/* =====================================================
-   ADD MAIN SECTION
-===================================================== */
+/* ADD MAIN SECTION */
 
 function openAddMainSectionModal(){
 
     openModal(
         "➕ افزودن تب اصلی",
         `
-
         <div class="form-group">
-
-            <label>
-                نام تب اصلی
-            </label>
-
-            <input
-            id="newMainName"
-            placeholder="مثلاً دسر"
-            >
-
+            <label>نام تب اصلی</label>
+            <input id="newMainName" placeholder="مثلاً دسر">
         </div>
-
 
         <div class="modal-actions">
-
-            <button
-            class="gold-btn"
-            onclick="addMainSection()"
-            >
-                افزودن
-            </button>
-
-            <button
-            class="close-btn"
-            onclick="closeModal()"
-            >
-                انصراف
-            </button>
-
+            <button class="gold-btn" onclick="addMainSection()">افزودن</button>
+            <button class="close-btn" onclick="closeModal()">انصراف</button>
         </div>
-
         `
     );
 }
 
-
 async function addMainSection(){
 
-    const name =
-        document
-        .getElementById("newMainName")
-        .value
-        .trim();
-
+    const name = document.getElementById("newMainName").value.trim();
 
     if(!name){
-
         showToast("⚠️ نام تب را وارد کنید");
-
         return;
     }
 
-
-    const duplicate =
-        menuSections.some(
-            s =>
-                !s.parent_id &&
-                s.name === name
-        );
-
+    const duplicate = menuSections.some(
+        s => !s.parent_id && s.name === name
+    );
 
     if(duplicate){
-
         showToast("⚠️ این تب قبلاً وجود دارد");
-
         return;
     }
 
+    const mainSections = menuSections.filter(s => !s.parent_id);
 
-    const mainSections =
-        menuSections.filter(
-            s => !s.parent_id
-        );
-
-
-    const maxSort =
-        mainSections.length
-        ? Math.max(
-            ...mainSections.map(
-                s => Number(s.sort_order || 0)
-            )
-        )
+    const maxSort = mainSections.length
+        ? Math.max(...mainSections.map(s => Number(s.sort_order || 0)))
         : 0;
 
-
-    const {
-        error
-    } = await supabaseClient
+    const {error} = await supabaseClient
         .from("menu_sections")
         .insert({
             name:name,
@@ -1705,153 +1288,75 @@ async function addMainSection(){
             active:true
         });
 
-
     if(error){
-
         console.error(error);
-
         showToast("❌ افزودن تب انجام نشد");
-
         return;
     }
 
-
     closeModal();
-
     showToast("✅ تب اصلی اضافه شد");
-
     await loadMenu();
 }
 
-
-/* =====================================================
-   ADD SUB SECTION
-===================================================== */
+/* ADD SUB SECTION */
 
 function openAddSubSectionModal(parentId){
 
-    const parent =
-        menuSections.find(
-            s => s.id === parentId
-        );
+    const parent = menuSections.find(s => s.id === parentId);
 
-    if(!parent)
-        return;
-
+    if(!parent) return;
 
     openModal(
         "➕ افزودن زیرتب",
         `
-
-        <div style="
-            color:#888;
-            margin-bottom:15px;
-        ">
+        <div style="color:#888;margin-bottom:15px">
             تب اصلی:
-            <strong style="color:#d4af37">
-                ${escapeHTML(parent.name)}
-            </strong>
+            <strong style="color:#d4af37">${escapeHTML(parent.name)}</strong>
         </div>
-
 
         <div class="form-group">
-
-            <label>
-                نام زیرتب
-            </label>
-
-            <input
-            id="newSubName"
-            placeholder="مثلاً دسرهای ویژه"
-            >
-
+            <label>نام زیرتب</label>
+            <input id="newSubName" placeholder="مثلاً دسرهای ویژه">
         </div>
-
 
         <div class="modal-actions">
-
-            <button
-            class="gold-btn"
-            onclick="addSubSection('${parentId}')"
-            >
-                افزودن
-            </button>
-
-            <button
-            class="close-btn"
-            onclick="closeModal()"
-            >
-                انصراف
-            </button>
-
+            <button class="gold-btn" onclick="addSubSection('${parentId}')">افزودن</button>
+            <button class="close-btn" onclick="closeModal()">انصراف</button>
         </div>
-
         `
     );
 }
 
-
 async function addSubSection(parentId){
 
-    const parent =
-        menuSections.find(
-            s => s.id === parentId
-        );
+    const parent = menuSections.find(s => s.id === parentId);
 
-    if(!parent)
-        return;
+    if(!parent) return;
 
-
-    const name =
-        document
-        .getElementById("newSubName")
-        .value
-        .trim();
-
+    const name = document.getElementById("newSubName").value.trim();
 
     if(!name){
-
         showToast("⚠️ نام زیرتب را وارد کنید");
-
         return;
     }
 
-
-    const duplicate =
-        menuSections.some(
-            s =>
-                s.parent_id === parentId &&
-                s.name === name
-        );
-
+    const duplicate = menuSections.some(
+        s => s.parent_id === parentId && s.name === name
+    );
 
     if(duplicate){
-
         showToast("⚠️ این زیرتب قبلاً وجود دارد");
-
         return;
     }
 
+    const children = menuSections.filter(s => s.parent_id === parentId);
 
-    const children =
-        menuSections.filter(
-            s => s.parent_id === parentId
-        );
-
-
-    const maxSort =
-        children.length
-        ? Math.max(
-            ...children.map(
-                s => Number(s.sort_order || 0)
-            )
-        )
+    const maxSort = children.length
+        ? Math.max(...children.map(s => Number(s.sort_order || 0)))
         : 0;
 
-
-    const {
-        error
-    } = await supabaseClient
+    const {error} = await supabaseClient
         .from("menu_sections")
         .insert({
             name:name,
@@ -1860,1076 +1365,534 @@ async function addSubSection(parentId){
             active:true
         });
 
-
     if(error){
-
         console.error(error);
-
         showToast("❌ افزودن زیرتب انجام نشد");
-
         return;
     }
 
-
     closeModal();
-
     showToast("✅ زیرتب اضافه شد");
-
     await loadMenu();
 }
 
-
-/* =====================================================
-   EDIT SECTION
-===================================================== */
+/* EDIT SECTION */
 
 function editSection(id){
 
-    const section =
-        menuSections.find(
-            s => s.id === id
-        );
+    const section = menuSections.find(s => s.id === id);
 
-    if(!section)
-        return;
-
+    if(!section) return;
 
     openModal(
         "✏️ ویرایش تب",
         `
-
         <div class="form-group">
-
-            <label>
-                نام جدید
-            </label>
-
-            <input
-            id="editSectionName"
-            value="${escapeAttribute(section.name)}"
-            >
-
+            <label>نام جدید</label>
+            <input id="editSectionName" value="${escapeAttribute(section.name)}">
         </div>
-
 
         <div class="modal-actions">
-
-            <button
-            class="gold-btn"
-            onclick="saveSectionEdit('${id}')"
-            >
-                ذخیره
-            </button>
-
-            <button
-            class="close-btn"
-            onclick="closeModal()"
-            >
-                انصراف
-            </button>
-
+            <button class="gold-btn" onclick="saveSectionEdit('${id}')">ذخیره</button>
+            <button class="close-btn" onclick="closeModal()">انصراف</button>
         </div>
-
         `
     );
 }
 
-
 async function saveSectionEdit(id){
 
-    const section =
-        menuSections.find(
-            s => s.id === id
-        );
+    const section = menuSections.find(s => s.id === id);
 
-    if(!section)
-        return;
+    if(!section) return;
 
-
-    const newName =
-        document
-        .getElementById("editSectionName")
-        .value
-        .trim();
-
+    const newName = document.getElementById("editSectionName").value.trim();
 
     if(!newName){
-
         showToast("⚠️ نام را وارد کنید");
-
         return;
     }
-
 
     if(newName === section.name){
-
         closeModal();
-
         return;
     }
 
-
-    const duplicate =
-        menuSections.some(
-            s =>
-                s.id !== id &&
-                s.parent_id === section.parent_id &&
-                s.name === newName
-        );
-
+    const duplicate = menuSections.some(
+        s =>
+            s.id !== id &&
+            s.parent_id === section.parent_id &&
+            s.name === newName
+    );
 
     if(duplicate){
-
         showToast("⚠️ این نام قبلاً وجود دارد");
-
         return;
     }
-
 
     if(!section.parent_id){
 
-        const {
-            error:itemError
-        } = await supabaseClient
+        const {error:itemError} = await supabaseClient
             .from("menu_items")
-            .update({
-                category:newName
-            })
+            .update({category:newName})
             .eq("category",section.name);
 
-
         if(itemError){
-
             console.error(itemError);
-
             showToast("❌ آیتم‌های این تب به‌روزرسانی نشدند");
-
             return;
         }
 
     }else{
 
-        const parent =
-            menuSections.find(
-                s => s.id === section.parent_id
-            );
-
+        const parent = menuSections.find(s => s.id === section.parent_id);
 
         if(parent){
 
-            const {
-                error:itemError
-            } = await supabaseClient
+            const {error:itemError} = await supabaseClient
                 .from("menu_items")
-                .update({
-                    subcategory:newName
-                })
+                .update({subcategory:newName})
                 .eq("category",parent.name)
                 .eq("subcategory",section.name);
 
-
             if(itemError){
-
                 console.error(itemError);
-
                 showToast("❌ آیتم‌های زیرتب به‌روزرسانی نشدند");
-
                 return;
             }
         }
     }
 
-
-    const {
-        error
-    } = await supabaseClient
+    const {error} = await supabaseClient
         .from("menu_sections")
-        .update({
-            name:newName
-        })
+        .update({name:newName})
         .eq("id",id);
 
-
     if(error){
-
         console.error(error);
-
         showToast("❌ تغییر نام انجام نشد");
-
         return;
     }
 
-
     closeModal();
-
     showToast("✅ نام تغییر کرد");
-
     await loadMenu();
 }
 
-
-/* =====================================================
-   TOGGLE SECTION
-===================================================== */
+/* TOGGLE SECTION */
 
 async function toggleSection(id,status){
 
-    const {
-        error
-    } = await supabaseClient
+    const {error} = await supabaseClient
         .from("menu_sections")
-        .update({
-            active:!status
-        })
+        .update({active:!status})
         .eq("id",id);
 
-
     if(error){
-
         console.error(error);
-
         showToast("❌ تغییر وضعیت تب انجام نشد");
-
         return;
     }
 
-
-    showToast(
-        !status
-        ? "✅ تب فعال شد"
-        : "⏸ تب غیرفعال شد"
-    );
+    showToast(!status ? "✅ تب فعال شد" : "⏸ تب غیرفعال شد");
 
     await loadMenu();
 }
 
-
-/* =====================================================
-   DELETE SECTION
-===================================================== */
+/* DELETE SECTION */
 
 async function deleteSection(id){
 
-    const section =
-        menuSections.find(
-            s => s.id === id
-        );
+    const section = menuSections.find(s => s.id === id);
 
-    if(!section)
-        return;
+    if(!section) return;
 
-
-    const children =
-        menuSections.filter(
-            s => s.parent_id === id
-        );
-
+    const children = menuSections.filter(s => s.parent_id === id);
 
     if(children.length > 0){
-
-        showToast(
-            "⚠️ اول زیرتب‌های این بخش را حذف کنید"
-        );
-
+        showToast("⚠️ اول زیرتب‌های این بخش را حذف کنید");
         return;
     }
 
-
-    let query =
-        supabaseClient
+    let query = supabaseClient
         .from("menu_items")
         .select("id",{count:"exact",head:true});
 
-
     if(section.parent_id){
 
-        const parent =
-            menuSections.find(
-                s => s.id === section.parent_id
-            );
+        const parent = menuSections.find(s => s.id === section.parent_id);
 
         if(parent){
-
-            query =
-                query
+            query = query
                 .eq("category",parent.name)
                 .eq("subcategory",section.name);
         }
 
     }else{
 
-        query =
-            query
-            .eq("category",section.name);
+        query = query.eq("category",section.name);
     }
 
-
-    const {
-        count,
-        error:countError
-    } = await query;
-
+    const {count,error:countError} = await query;
 
     if(countError){
-
         console.error(countError);
-
         showToast("❌ بررسی آیتم‌ها انجام نشد");
-
         return;
     }
-
 
     if(count > 0){
-
-        showToast(
-            "⚠️ این تب آیتم دارد و قابل حذف نیست"
-        );
-
+        showToast("⚠️ این تب آیتم دارد و قابل حذف نیست");
         return;
     }
 
+    if(!confirm(`تب «${section.name}» حذف شود؟`)) return;
 
-    if(!confirm(
-        `تب «${section.name}» حذف شود؟`
-    )){
-        return;
-    }
-
-
-    const {
-        error
-    } = await supabaseClient
+    const {error} = await supabaseClient
         .from("menu_sections")
         .delete()
         .eq("id",id);
 
-
     if(error){
-
         console.error(error);
-
         showToast("❌ حذف تب انجام نشد");
-
         return;
     }
 
-
     showToast("🗑 تب حذف شد");
-
     await loadMenu();
 }
 
-
-/* =====================================================
-   ADD MENU ITEM
-===================================================== */
+/* ADD MENU ITEM */
 
 function openAddItemModal(mainId,subId){
 
-    const main =
-        menuSections.find(
-            s => s.id === mainId
-        );
+    const main = menuSections.find(s => s.id === mainId);
 
-    if(!main)
-        return;
+    if(!main) return;
 
-
-    const sub =
-        subId
-        ? menuSections.find(
-            s => s.id === subId
-        )
+    const sub = subId
+        ? menuSections.find(s => s.id === subId)
         : null;
-
 
     openModal(
         sub
         ? `➕ افزودن آیتم به «${sub.name}»`
         : `➕ افزودن آیتم به «${main.name}»`,
         `
-
-        <div style="
-            color:#888;
-            margin-bottom:15px;
-            line-height:2;
-        ">
-
+        <div style="color:#888;margin-bottom:15px;line-height:2">
             تب:
-            <strong style="color:#d4af37">
-                ${escapeHTML(main.name)}
-            </strong>
-
+            <strong style="color:#d4af37">${escapeHTML(main.name)}</strong>
             ${
                 sub
-                ? `
-                    <br>
-                    زیرتب:
-                    <strong style="color:#fff">
-                        ${escapeHTML(sub.name)}
-                    </strong>
-                `
+                ? `<br>زیرتب: <strong style="color:#fff">${escapeHTML(sub.name)}</strong>`
                 : ""
             }
-
         </div>
-
 
         <div class="form-group">
-
-            <label>
-                نام آیتم
-            </label>
-
-            <input
-            id="newItemName"
-            placeholder="مثلاً پاستا آلفردو"
-            >
-
+            <label>نام آیتم</label>
+            <input id="newItemName" placeholder="مثلاً پاستا آلفردو">
         </div>
-
 
         <div class="form-group">
-
-            <label>
-                قیمت
-            </label>
-
-            <input
-            id="newItemPrice"
-            type="number"
-            min="0"
-            placeholder="مثلاً 250000"
-            >
-
+            <label>قیمت</label>
+            <input id="newItemPrice" type="number" min="0" placeholder="مثلاً 250000">
         </div>
-
 
         <div class="form-group">
-
-            <label>
-                توضیحات
-            </label>
-
-            <textarea
-            id="newItemDescription"
-            placeholder="توضیح کوتاه درباره آیتم"
-            ></textarea>
-
+            <label>توضیحات</label>
+            <textarea id="newItemDescription" placeholder="توضیح کوتاه درباره آیتم"></textarea>
         </div>
-
 
         <div class="form-group">
-
-            <label>
-                ترتیب نمایش
-            </label>
-
-            <input
-            id="newItemSort"
-            type="number"
-            value="0"
-            min="0"
-            >
-
+            <label>ترتیب نمایش</label>
+            <input id="newItemSort" type="number" value="0" min="0">
         </div>
-
 
         <div class="modal-actions">
-
-            <button
-            class="gold-btn"
-            onclick="addMenuItem('${mainId}','${subId || ""}')"
-            >
-                افزودن آیتم
-            </button>
-
-            <button
-            class="close-btn"
-            onclick="closeModal()"
-            >
-                انصراف
-            </button>
-
+            <button class="gold-btn" onclick="addMenuItem('${mainId}','${subId || ""}')">افزودن آیتم</button>
+            <button class="close-btn" onclick="closeModal()">انصراف</button>
         </div>
-
         `
     );
 }
 
-
 async function addMenuItem(mainId,subId){
 
-    const main =
-        menuSections.find(
-            s => s.id === mainId
-        );
+    const main = menuSections.find(s => s.id === mainId);
 
-    if(!main)
-        return;
+    if(!main) return;
 
-
-    const sub =
-        subId
-        ? menuSections.find(
-            s => s.id === subId
-        )
+    const sub = subId
+        ? menuSections.find(s => s.id === subId)
         : null;
 
+    const name = document.getElementById("newItemName").value.trim();
 
-    const name =
-        document
-        .getElementById("newItemName")
-        .value
-        .trim();
+    const price = Number(document.getElementById("newItemPrice").value);
 
+    const description = document.getElementById("newItemDescription").value.trim();
 
-    const price =
-        Number(
-            document
-            .getElementById("newItemPrice")
-            .value
-        );
-
-
-    const description =
-        document
-        .getElementById("newItemDescription")
-        .value
-        .trim();
-
-
-    const sortOrder =
-        Number(
-            document
-            .getElementById("newItemSort")
-            .value
-        ) || 0;
-
+    const sortOrder = Number(document.getElementById("newItemSort").value) || 0;
 
     if(!name){
-
         showToast("⚠️ نام آیتم را وارد کنید");
-
         return;
     }
-
 
     if(!price || price < 0){
-
         showToast("⚠️ قیمت را وارد کنید");
-
         return;
     }
 
-
-    const existing =
-        menuItems.some(
-            item =>
-                item.name === name &&
-                item.category === main.name &&
-                (item.subcategory || "") ===
-                (sub ? sub.name : "")
-        );
-
+    const existing = menuItems.some(
+        item =>
+            item.name === name &&
+            item.category === main.name &&
+            (item.subcategory || "") === (sub ? sub.name : "")
+    );
 
     if(existing){
-
         showToast("⚠️ این آیتم قبلاً وجود دارد");
-
         return;
     }
 
-
     const itemData = {
-
         name:name,
-
         price:price,
-
         category:main.name,
-
-        subcategory:
-            sub
-            ? sub.name
-            : null,
-
-        description:
-            description
-            ? description
-            : null,
-
+        subcategory:sub ? sub.name : null,
+        description:description ? description : null,
         active:true,
-
         sort_order:sortOrder
-
     };
 
-
-    const {
-        error
-    } = await supabaseClient
+    const {error} = await supabaseClient
         .from("menu_items")
         .insert(itemData);
 
-
     if(error){
-
         console.error(error);
-
-        showToast(
-            "❌ افزودن آیتم انجام نشد"
-        );
-
+        showToast("❌ افزودن آیتم انجام نشد");
         return;
     }
 
-
     closeModal();
-
     showToast("✅ آیتم اضافه شد");
-
     await loadMenu();
 }
 
-
-/* =====================================================
-   EDIT ITEM
-===================================================== */
+/* EDIT ITEM */
 
 function editItem(id){
 
-    const item =
-        menuItems.find(
-            i => i.id === id
-        );
+    const item = menuItems.find(i => i.id === id);
 
-    if(!item)
-        return;
-
+    if(!item) return;
 
     openModal(
         "✏️ ویرایش آیتم",
         `
-
         <div class="form-group">
-
-            <label>
-                نام آیتم
-            </label>
-
-            <input
-            id="editItemName"
-            value="${escapeAttribute(item.name)}"
-            >
-
+            <label>نام آیتم</label>
+            <input id="editItemName" value="${escapeAttribute(item.name)}">
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                قیمت
-            </label>
-
-            <input
-            id="editItemPrice"
-            type="number"
-            min="0"
-            value="${Number(item.price || 0)}"
-            >
-
+            <label>قیمت</label>
+            <input id="editItemPrice" type="number" min="0" value="${Number(item.price || 0)}">
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                توضیحات
-            </label>
-
-            <textarea
-            id="editItemDescription"
-            >${escapeHTML(item.description || "")}</textarea>
-
+            <label>توضیحات</label>
+            <textarea id="editItemDescription">${escapeHTML(item.description || "")}</textarea>
         </div>
 
-
         <div class="form-group">
-
-            <label>
-                ترتیب نمایش
-            </label>
-
-            <input
-            id="editItemSort"
-            type="number"
-            min="0"
-            value="${Number(item.sort_order || 0)}"
-            >
-
+            <label>ترتیب نمایش</label>
+            <input id="editItemSort" type="number" min="0" value="${Number(item.sort_order || 0)}">
         </div>
-
 
         <div class="modal-actions">
-
-            <button
-            class="gold-btn"
-            onclick="saveItemEdit(${id})"
-            >
-                ذخیره
-            </button>
-
-            <button
-            class="close-btn"
-            onclick="closeModal()"
-            >
-                انصراف
-            </button>
-
+            <button class="gold-btn" onclick="saveItemEdit(${id})">ذخیره</button>
+            <button class="close-btn" onclick="closeModal()">انصراف</button>
         </div>
-
         `
     );
 }
 
-
 async function saveItemEdit(id){
 
-    const name =
-        document
-        .getElementById("editItemName")
-        .value
-        .trim();
+    const name = document.getElementById("editItemName").value.trim();
 
+    const price = Number(document.getElementById("editItemPrice").value);
 
-    const price =
-        Number(
-            document
-            .getElementById("editItemPrice")
-            .value
-        );
+    const description = document.getElementById("editItemDescription").value.trim();
 
-
-    const description =
-        document
-        .getElementById("editItemDescription")
-        .value
-        .trim();
-
-
-    const sortOrder =
-        Number(
-            document
-            .getElementById("editItemSort")
-            .value
-        ) || 0;
-
+    const sortOrder = Number(document.getElementById("editItemSort").value) || 0;
 
     if(!name){
-
         showToast("⚠️ نام آیتم را وارد کنید");
-
         return;
     }
-
 
     if(price < 0){
-
         showToast("⚠️ قیمت نامعتبر است");
-
         return;
     }
 
-
-    const {
-        error
-    } = await supabaseClient
+    const {error} = await supabaseClient
         .from("menu_items")
         .update({
-
             name:name,
-
             price:price,
-
-            description:
-                description
-                ? description
-                : null,
-
+            description:description ? description : null,
             sort_order:sortOrder
-
         })
         .eq("id",id);
 
-
     if(error){
-
         console.error(error);
-
         showToast("❌ ویرایش آیتم انجام نشد");
-
         return;
     }
 
-
     closeModal();
-
     showToast("✅ آیتم ویرایش شد");
-
     await loadMenu();
 }
 
-
-/* =====================================================
-   QUICK PRICE
-===================================================== */
+/* QUICK PRICE */
 
 function quickPrice(id,currentPrice){
 
     openModal(
         "💰 تغییر قیمت",
         `
-
         <div class="form-group">
-
-            <label>
-                قیمت جدید
-            </label>
-
-            <input
-            id="quickPriceInput"
-            type="number"
-            min="0"
-            value="${Number(currentPrice || 0)}"
-            >
-
+            <label>قیمت جدید</label>
+            <input id="quickPriceInput" type="number" min="0" value="${Number(currentPrice || 0)}">
         </div>
-
 
         <div class="modal-actions">
-
-            <button
-            class="gold-btn"
-            onclick="saveQuickPrice(${id})"
-            >
-                ذخیره
-            </button>
-
-            <button
-            class="close-btn"
-            onclick="closeModal()"
-            >
-                انصراف
-            </button>
-
+            <button class="gold-btn" onclick="saveQuickPrice(${id})">ذخیره</button>
+            <button class="close-btn" onclick="closeModal()">انصراف</button>
         </div>
-
         `
     );
 }
 
-
 async function saveQuickPrice(id){
 
-    const price =
-        Number(
-            document
-            .getElementById("quickPriceInput")
-            .value
-        );
-
+    const price = Number(document.getElementById("quickPriceInput").value);
 
     if(price < 0){
-
         showToast("⚠️ قیمت نامعتبر است");
-
         return;
     }
 
-
-    const {
-        error
-    } = await supabaseClient
+    const {error} = await supabaseClient
         .from("menu_items")
-        .update({
-            price:price
-        })
+        .update({price:price})
         .eq("id",id);
 
-
     if(error){
-
+        console.error(error);
         showToast("❌ ذخیره قیمت انجام نشد");
-
         return;
     }
 
-
     closeModal();
-
     showToast("✅ قیمت ذخیره شد");
-
     await loadMenu();
 }
 
-
-/* =====================================================
-   TOGGLE ITEM
-===================================================== */
+/* TOGGLE ITEM */
 
 async function toggleItem(id,status){
 
-    const {
-        error
-    } = await supabaseClient
+    const {error} = await supabaseClient
         .from("menu_items")
-        .update({
-            active:!status
-        })
+        .update({active:!status})
         .eq("id",id);
 
-
     if(error){
-
         console.error(error);
-
         showToast("❌ تغییر وضعیت آیتم انجام نشد");
-
         return;
     }
 
-
-    showToast(
-        !status
-        ? "▶️ آیتم فعال شد"
-        : "⏸ آیتم غیرفعال شد"
-    );
+    showToast(!status ? "▶️ آیتم فعال شد" : "⏸ آیتم غیرفعال شد");
 
     await loadMenu();
 }
 
-
-/* =====================================================
-   DELETE ITEM
-===================================================== */
+/* DELETE ITEM */
 
 async function deleteItem(id){
 
-    const item =
-        menuItems.find(
-            i => i.id === id
-        );
+    const item = menuItems.find(i => i.id === id);
 
-    if(!item)
-        return;
+    if(!item) return;
 
+    if(!confirm(`آیتم «${item.name}» حذف شود؟`)) return;
 
-    if(!confirm(
-        `آیتم «${item.name}» حذف شود؟`
-    )){
-        return;
-    }
-
-
-    const {
-        error
-    } = await supabaseClient
+    const {error} = await supabaseClient
         .from("menu_items")
         .delete()
         .eq("id",id);
 
-
     if(error){
-
         console.error(error);
-
         showToast("❌ حذف آیتم انجام نشد");
-
         return;
     }
 
-
     showToast("🗑 آیتم حذف شد");
-
     await loadMenu();
 }
 
-
-/* =====================================================
-   MODAL
-===================================================== */
+/* MODAL */
 
 function openModal(title,content){
 
-    document.getElementById("modalTitle")
-        .innerText = title;
+    document.getElementById("modalTitle").innerText = title;
 
-    document.getElementById("modalContent")
-        .innerHTML = content;
+    document.getElementById("modalContent").innerHTML = content;
 
-    document.getElementById("modal")
-        .classList.add("show");
-
+    document.getElementById("modal").classList.add("show");
 
     setTimeout(() => {
-
-        const input =
-            document.querySelector(
-                "#modalContent input"
-            );
-
-        if(input)
-            input.focus();
-
+        const input = document.querySelector("#modalContent input");
+        if(input) input.focus();
     },100);
 }
 
-
 function closeModal(){
 
-    document.getElementById("modal")
-        .classList.remove("show");
+    document.getElementById("modal").classList.remove("show");
 
-    document.getElementById("modalContent")
-        .innerHTML = "";
+    document.getElementById("modalContent").innerHTML = "";
 }
 
+document.getElementById("modal").addEventListener("click",function(e){
+    if(e.target === this) closeModal();
+});
 
-document.getElementById("modal")
-.addEventListener(
-    "click",
-    function(e){
-
-        if(e.target === this){
-            closeModal();
-        }
-
-    }
-);
-
-
-/* =====================================================
-   HELPERS
-===================================================== */
+/* HELPERS */
 
 function formatNumber(num){
 
-    return Number(num || 0)
-        .toLocaleString("fa-IR");
+    return Number(num || 0).toLocaleString("fa-IR");
 }
-
 
 function formatDate(date){
 
-    if(!date)
-        return "";
+    if(!date) return "";
 
-    return new Date(date)
-        .toLocaleString("fa-IR");
+    return new Date(date).toLocaleString("fa-IR");
 }
-
 
 function escapeHTML(value){
 
@@ -2941,33 +1904,24 @@ function escapeHTML(value){
         .replace(/'/g,"&#039;");
 }
 
-
 function escapeAttribute(value){
-
     return escapeHTML(value);
 }
 
-
 function showToast(msg){
 
-    const toast =
-        document.getElementById("toast");
+    const toast = document.getElementById("toast");
 
     toast.innerText = msg;
 
     toast.classList.add("show");
 
     setTimeout(() => {
-
         toast.classList.remove("show");
-
     },2500);
 }
 
-
-/* =====================================================
-   LOGOUT
-===================================================== */
+/* LOGOUT */
 
 async function logout(){
 
@@ -2976,481 +1930,243 @@ async function logout(){
     window.location.href = "login.html";
 }
 
+/* PRINT INVOICE */
 
-/* =====================================================
-   PRINT
-   FIX: SUPPORT qty + quantity
-===================================================== */
-
-        
-    
 function printInvoice(id){
 
-    const order =
-        orders.find(
-            o => o.id === id
-        );
+    const order = orders.find(o => String(o.id) === String(id));
 
-    if(!order)
-        return;
-
+    if(!order) return;
 
     let rows = "";
 
-
     (order.items || []).forEach(item => {
 
-        const quantity =
-            Number(
-                item.qty ??
-                item.quantity ??
-                1
-            );
+        const quantity = Number(
+            item.qty ?? item.quantity ?? 1
+        );
 
-        const price =
-            Number(item.price || 0);
+        const price = Number(item.price || 0);
 
-        const total =
-            price * quantity;
-
+        const total = price * quantity;
 
         rows += `
-
             <div class="item">
-
                 <div class="item-top">
-
-                    <div class="item-name">
-                        ${escapeHTML(item.name)}
-                    </div>
-
-                    <div class="item-total">
-                        ${formatNumber(total)}
-                    </div>
-
+                    <div class="item-name">${escapeHTML(item.name)}</div>
+                    <div class="item-total">${formatNumber(total)}</div>
                 </div>
 
-
                 <div class="item-bottom">
-
                     <span>
                         ${quantity.toLocaleString("fa-IR")}
                         ×
                         ${formatNumber(price)}
                     </span>
-
-                    <span>
-                        تومان
-                    </span>
-
+                    <span>تومان</span>
                 </div>
-
             </div>
-
         `;
     });
 
-
-    const date =
-        order.created_at
-        ? new Date(order.created_at)
-            .toLocaleDateString(
-                "fa-IR",
-                {
-                    year:"numeric",
-                    month:"2-digit",
-                    day:"2-digit"
-                }
-            )
+    const date = order.created_at
+        ? new Date(order.created_at).toLocaleDateString("fa-IR",{
+            year:"numeric",
+            month:"2-digit",
+            day:"2-digit"
+        })
         : "";
 
-
-    const time =
-        order.created_at
-        ? new Date(order.created_at)
-            .toLocaleTimeString(
-                "fa-IR",
-                {
-                    hour:"2-digit",
-                    minute:"2-digit"
-                }
-            )
+    const time = order.created_at
+        ? new Date(order.created_at).toLocaleTimeString("fa-IR",{
+            hour:"2-digit",
+            minute:"2-digit"
+        })
         : "";
 
-
-    const win =
-        window.open(
-            "",
-            "_blank",
-            "width=400,height=700"
-        );
-
+    const win = window.open("","_blank","width=400,height=700");
 
     if(!win){
-
-        showToast(
-            "⚠️ پنجره چاپ توسط مرورگر مسدود شد"
-        );
-
+        showToast("⚠️ پنجره چاپ توسط مرورگر مسدود شد");
         return;
     }
 
-
     win.document.write(`
-
 <!DOCTYPE html>
-
 <html lang="fa" dir="rtl">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
->
-
-<title>
-    HAYAT - فاکتور سفارش
-</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAYAT - فاکتور سفارش</title>
 
 <style>
+*{box-sizing:border-box}
 
-*{
-    box-sizing:border-box;
-}
-
-
-html,
-body{
+html,body{
     margin:0;
     padding:0;
 }
 
-
 body{
-
     width:80mm;
-
     margin:0 auto;
-
     padding:7mm 5mm;
-
     background:#fff;
-
     color:#111;
-
-    font-family:
-        Tahoma,
-        Arial,
-        sans-serif;
-
+    font-family:Tahoma,Arial,sans-serif;
     direction:rtl;
-
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact;
 }
 
-
-/* ================= HEADER ================= */
-
 .header{
-
     text-align:center;
-
     padding-bottom:14px;
-
-    border-bottom:
-        1px dashed #555;
+    border-bottom:1px dashed #555;
 }
-
 
 .logo{
-
     width:52px;
-
     height:52px;
-
     object-fit:contain;
-
     display:block;
-
     margin:0 auto 8px;
-
 }
-
 
 .brand{
-
     font-size:20px;
-
     font-weight:900;
-
     letter-spacing:1px;
-
     margin-bottom:3px;
-
 }
-
 
 .subtitle{
-
     font-size:11px;
-
     color:#222;
-
     font-weight:700;
-
 }
-
-
-/* ================= ORDER INFO ================= */
 
 .order-info{
-
     padding:13px 0;
-
-    border-bottom:
-        1px dashed #555;
-
+    border-bottom:1px dashed #555;
 }
-
 
 .info-row{
-
     display:flex;
-
     justify-content:space-between;
-
     align-items:center;
-
     gap:10px;
-
     font-size:12px;
-
     font-weight:700;
-
     margin:7px 0;
-
 }
-
 
 .info-label{
-
     color:#111;
-
     font-weight:700;
-
 }
-
 
 .info-value{
-
     color:#000;
-
     font-weight:900;
-
 }
 
-
-/* ================= ITEMS ================= */
-
-.items{
-
-    padding:6px 0;
-
-}
-
+.items{padding:6px 0}
 
 .item{
-
     padding:10px 0;
-
-    border-bottom:
-        1px solid #ddd;
-
+    border-bottom:1px solid #ddd;
 }
 
-
-.item:last-child{
-
-    border-bottom:none;
-
-}
-
+.item:last-child{border-bottom:none}
 
 .item-top{
-
     display:flex;
-
     justify-content:space-between;
-
     align-items:flex-start;
-
     gap:8px;
-
 }
-
 
 .item-name{
-
     font-size:12px;
-
     font-weight:800;
-
     line-height:1.7;
-
     text-align:right;
-
     color:#111;
-
 }
-
 
 .item-total{
-
     font-size:12px;
-
     font-weight:900;
-
     white-space:nowrap;
-
     color:#000;
-
 }
-
 
 .item-bottom{
-
     display:flex;
-
     justify-content:space-between;
-
     margin-top:5px;
-
     color:#222;
-
     font-size:10px;
-
     font-weight:700;
-
 }
-
-
-/* ================= TOTAL ================= */
 
 .total-box{
-
     margin-top:7px;
-
     padding:13px 0;
-
-    border-top:
-        1.5px solid #111;
-
-    border-bottom:
-        1px dashed #555;
-
+    border-top:1.5px solid #111;
+    border-bottom:1px dashed #555;
 }
-
 
 .total-label{
-
     display:flex;
-
     justify-content:space-between;
-
     align-items:center;
-
     font-size:12px;
-
     font-weight:800;
-
 }
-
 
 .total-price{
-
     font-size:18px;
-
     font-weight:900;
-
     margin-top:6px;
-
     color:#000;
-
 }
-
-
-/* ================= FOOTER ================= */
 
 .footer{
-
     text-align:center;
-
     padding-top:15px;
-
 }
-
 
 .thanks{
-
     font-size:11px;
-
     font-weight:800;
-
     margin-bottom:5px;
-
     color:#111;
-
 }
-
 
 .footer-text{
-
     font-size:10px;
-
     color:#222;
-
     font-weight:600;
-
     line-height:1.8;
-
 }
-
-
-/* ================= PRINT ================= */
 
 @media print{
-
     @page{
-
         size:80mm auto;
-
         margin:0;
-
     }
-
 
     body{
-
         width:80mm;
-
         padding:6mm 5mm;
-
     }
-
 }
-
 </style>
-
 </head>
 
-
 <body>
-
 
 <div class="header">
 
@@ -3460,224 +2176,117 @@ body{
         alt="HAYAT"
     >
 
+    <div class="brand">HAYAT COMPLEX</div>
 
-    <div class="brand">
-        HAYAT COMPLEX
-    </div>
-
-
-    <div class="subtitle">
-        فاکتور سفارش
-    </div>
+    <div class="subtitle">فاکتور سفارش</div>
 
 </div>
-
-
 
 <div class="order-info">
 
-
     <div class="info-row">
-
-        <span class="info-label">
-            شماره سفارش
-        </span>
-
-        <span class="info-value">
-            #${escapeHTML(String(order.id))}
-        </span>
-
+        <span class="info-label">شماره سفارش</span>
+        <span class="info-value">#${escapeHTML(String(order.id))}</span>
     </div>
 
-
-
     <div class="info-row">
-
-        <span class="info-label">
-            شماره میز
-        </span>
-
-        <span class="info-value">
-            ${escapeHTML(String(order.table_number || ""))}
-        </span>
-
+        <span class="info-label">شماره میز</span>
+        <span class="info-value">${escapeHTML(String(order.table_number || ""))}</span>
     </div>
 
-
-
     <div class="info-row">
-
-        <span class="info-label">
-            تاریخ
-        </span>
-
-        <span class="info-value">
-            ${date}
-        </span>
-
+        <span class="info-label">تاریخ</span>
+        <span class="info-value">${date}</span>
     </div>
 
-
-
     <div class="info-row">
-
-        <span class="info-label">
-            ساعت
-        </span>
-
-        <span class="info-value">
-            ${time}
-        </span>
-
+        <span class="info-label">ساعت</span>
+        <span class="info-value">${time}</span>
     </div>
-
 
 </div>
-
-
 
 <div class="items">
-
     ${rows}
-
 </div>
-
-
 
 <div class="total-box">
 
-
     <div class="total-label">
-
-        <span>
-            مبلغ قابل پرداخت
-        </span>
-
-        <span>
-            تومان
-        </span>
-
+        <span>مبلغ قابل پرداخت</span>
+        <span>تومان</span>
     </div>
-
 
     <div class="total-price">
-
         ${formatNumber(order.total_price)}
-
     </div>
-
 
 </div>
 
-
-
 <div class="footer">
-
 
     <div class="thanks">
         ممنون که حیات را انتخاب کردید
     </div>
 
-
     <div class="footer-text">
-
         HAYAT COMPLEX
-
         <br>
-
         تجربه‌ای خوش‌طعم، در کنار شما
-
     </div>
-
 
 </div>
 
-
-
 </body>
-
 </html>
-
     `);
 
-
     win.document.close();
-
 
     setTimeout(() => {
 
         win.focus();
-
         win.print();
 
         setTimeout(() => {
-
             win.close();
-
         },500);
 
     },500);
-
 }
 
-
-
-/* =====================================================
-   PANEL
-===================================================== */
+/* PANEL */
 
 function showPanel(id,btn){
 
-    document.getElementById("ordersPanel")
-        .style.display = "none";
+    document.getElementById("ordersPanel").style.display = "none";
 
-    document.getElementById("menuPanel")
-        .style.display = "none";
+    document.getElementById("menuPanel").style.display = "none";
 
-
-    document.getElementById(id)
-        .style.display = "block";
-
+    document.getElementById(id).style.display = "block";
 
     document.querySelectorAll(".main-tab")
-        .forEach(
-            b => b.classList.remove("active")
-        );
-
+    .forEach(b => b.classList.remove("active"));
 
     btn.classList.add("active");
 
-
     if(id === "menuPanel"){
-
         loadMenu();
-
     }
 }
 
-
-/* =====================================================
-   AUTO REFRESH ORDERS
-===================================================== */
+/* AUTO REFRESH ORDERS */
 
 setInterval(() => {
-
     loadOrders();
-
 },15000);
 
+/* START */
 
-/* =====================================================
-   START
-===================================================== */
-
-checkAdmin()
-.then(ok => {
+checkAdmin().then(ok => {
 
     if(ok){
-
         loadOrders();
-
     }
 
 });
