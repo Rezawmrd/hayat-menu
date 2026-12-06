@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -114,6 +115,24 @@ button{font-family:inherit}
 .member-detail strong{color:#eee;font-size:13px;overflow-wrap:anywhere}
 .member-points{color:#d4af37!important}
 .club-empty{text-align:center;padding:45px 15px;color:#777;background:#121212;border-radius:12px;border:1px solid #292929}
+
+/* DELETE MEMBER */
+
+.member-delete{
+    margin-top:12px;
+    width:100%;
+    padding:10px;
+    background:#211010;
+    color:#ff7777;
+    border:1px solid #633;
+    border-radius:8px;
+    font-family:inherit;
+    cursor:pointer;
+}
+.member-delete:hover{
+    background:#351313;
+    border-color:#e74c3c;
+}
 
 @media(max-width:600px){
 .container{padding:12px}
@@ -629,8 +648,77 @@ function renderClubMembers(members){
                 </div>
 
             </div>
+
+            <button
+                class="member-delete"
+                onclick="deleteClubMember('${escapeAttribute(member.id)}')">
+                🗑 حذف کامل عضو
+            </button>
+
         </div>
     `).join("");
+}
+
+/* DELETE CLUB MEMBER */
+
+async function deleteClubMember(customerId){
+
+    if(!await checkAdmin()) return;
+
+    const member = clubMembers.find(m => m.id === customerId);
+
+    if(!member){
+        showToast("❌ عضو موردنظر پیدا نشد");
+        return;
+    }
+
+    const name = member.full_name || "بدون نام";
+    const phone = member.phone || "بدون شماره";
+
+    if(!confirm(
+        `آیا مطمئنی می‌خواهی این عضو را حذف کنی؟
+
+نام: ${name}
+موبایل: ${phone}
+
+حساب کاربری و امتیازهای او حذف خواهند شد.
+سفارش‌های قبلی باقی می‌مانند.`
+    )) return;
+
+    if(!confirm(
+        `⚠️ حذف عضو «${name}» دائمی است.
+
+برای تأیید نهایی، حذف کامل حساب را تأیید کن.`
+    )) return;
+
+    showToast("⏳ در حال حذف حساب عضو...");
+
+    const {data,error} = await supabaseClient.rpc(
+        "hayat_admin_delete_customer",
+        {
+            p_customer_id:customerId
+        }
+    );
+
+    if(error){
+        console.error("DELETE MEMBER ERROR:",error);
+        showToast("❌ حذف عضو انجام نشد: " + error.message);
+        return;
+    }
+
+    if(!data || data.success !== true){
+        showToast("❌ نتیجه حذف تأیید نشد");
+        return;
+    }
+
+    clubMembers = clubMembers.filter(
+        m => m.id !== customerId
+    );
+
+    updateClubStats();
+    filterClubMembers();
+
+    showToast("✅ حساب عضو با موفقیت حذف شد");
 }
 
 /* MENU SECTIONS */
