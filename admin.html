@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -11,530 +10,124 @@
 
 <style>
 *{box-sizing:border-box}
-
-body{
-    margin:0;
-    font-family:'Vazirmatn',sans-serif;
-    background:#090909;
-    color:#fff;
-    min-height:100vh;
-}
-
-body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    background:
-    radial-gradient(circle at 20% 20%,rgba(212,175,55,.10),transparent 40%),
-    radial-gradient(circle at 80% 70%,rgba(212,175,55,.07),transparent 45%);
-}
-
-.header{
-    position:relative;
-    z-index:1;
-    padding:25px 18px;
-    text-align:center;
-    border-bottom:1px solid rgba(212,175,55,.25);
-    background:rgba(10,10,10,.9);
-}
-
-.logo{
-    width:75px;
-    height:75px;
-    border-radius:50%;
-    object-fit:cover;
-    border:2px solid #d4af37;
-}
-
-.header h1{
-    margin:10px 0 3px;
-    color:#d4af37;
-}
-
-.header p{
-    margin:0;
-    color:#888;
-    font-size:13px;
-}
-
-.container{
-    position:relative;
-    z-index:1;
-    width:min(1100px,100%);
-    margin:auto;
-    padding:20px;
-}
-
-.main-tabs{
-    display:flex;
-    gap:10px;
-    margin-bottom:20px;
-}
-
-.main-tab{
-    flex:1;
-    padding:12px;
-    background:#151515;
-    color:#aaa;
-    border:1px solid #333;
-    border-radius:10px;
-    font-family:inherit;
-    cursor:pointer;
-}
-
-.main-tab.active{
-    color:#d4af37;
-    border-color:#d4af37;
-}
-
-.top-bar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-    margin-bottom:20px;
-    flex-wrap:wrap;
-}
-
-.stats{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-}
-
-.stat{
-    background:#151515;
-    border:1px solid #292929;
-    border-radius:10px;
-    padding:10px 15px;
-}
-
-.stat span{
-    color:#888;
-    font-size:12px;
-}
-
-.stat strong{
-    display:block;
-    color:#d4af37;
-    font-size:20px;
-}
-
+body{margin:0;font-family:'Vazirmatn',sans-serif;background:#090909;color:#fff;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 20%,rgba(212,175,55,.10),transparent 40%),radial-gradient(circle at 80% 70%,rgba(212,175,55,.07),transparent 45%)}
+.header{position:relative;z-index:1;padding:25px 18px;text-align:center;border-bottom:1px solid rgba(212,175,55,.25);background:rgba(10,10,10,.9)}
+.logo{width:75px;height:75px;border-radius:50%;object-fit:cover;border:2px solid #d4af37}
+.header h1{margin:10px 0 3px;color:#d4af37}
+.header p{margin:0;color:#888;font-size:13px}
+.container{position:relative;z-index:1;width:min(1100px,100%);margin:auto;padding:20px}
+.main-tabs{display:flex;gap:10px;margin-bottom:20px}
+.main-tab{flex:1;padding:12px;background:#151515;color:#aaa;border:1px solid #333;border-radius:10px;font-family:inherit;cursor:pointer}
+.main-tab.active{color:#d4af37;border-color:#d4af37}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#151515;border:1px solid #292929;border-radius:10px;padding:10px 15px}
+.stat span{color:#888;font-size:12px}
+.stat strong{display:block;color:#d4af37;font-size:20px}
 button{font-family:inherit}
-
-.refresh,.logout{
-    background:#151515;
-    padding:10px 16px;
-    border-radius:9px;
-    cursor:pointer;
-}
-
-.refresh{
-    color:#d4af37;
-    border:1px solid #d4af37;
-}
-
-.logout{
-    color:#e74c3c;
-    border:1px solid #633;
-}
-
-.filters{
-    display:flex;
-    gap:8px;
-    overflow-x:auto;
-    margin-bottom:15px;
-}
-
-.filter{
-    background:#151515;
-    color:#aaa;
-    border:1px solid #333;
-    border-radius:20px;
-    padding:8px 15px;
-    font-family:inherit;
-    cursor:pointer;
-    white-space:nowrap;
-}
-
-.filter.active{
-    color:#d4af37;
-    border-color:#d4af37;
-}
-
-.orders{
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-}
-
-.order{
-    background:#121212;
-    border:1px solid #292929;
-    border-radius:14px;
-    padding:16px;
-}
-
+.refresh,.logout{background:#151515;padding:10px 16px;border-radius:9px;cursor:pointer}
+.refresh{color:#d4af37;border:1px solid #d4af37}
+.logout{color:#e74c3c;border:1px solid #633}
+.filters{display:flex;gap:8px;overflow-x:auto;margin-bottom:15px}
+.filter{background:#151515;color:#aaa;border:1px solid #333;border-radius:20px;padding:8px 15px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.filter.active{color:#d4af37;border-color:#d4af37}
+.orders{display:flex;flex-direction:column;gap:12px}
+.order{background:#121212;border:1px solid #292929;border-radius:14px;padding:16px}
 .order.new{border-right:3px solid #d4af37}
 .order.preparing{border-right:3px solid #3498db}
 .order.ready{border-right:3px solid #2ecc71}
 .order.cancelled{border-right:3px solid #e74c3c}
-
-.order-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    flex-wrap:wrap;
-    margin-bottom:12px;
-}
-
-.order-id{
-    color:#d4af37;
-    font-weight:700;
-}
-
-.table{
-    background:#1d1d1d;
-    border:1px solid #333;
-    border-radius:8px;
-    padding:6px 10px;
-}
-
-.items{
-    border-top:1px solid #292929;
-    border-bottom:1px solid #292929;
-    padding:8px 0;
-    margin-bottom:12px;
-}
-
-.item{
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-    padding:8px 0;
-}
-
+.order-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.order-id{color:#d4af37;font-weight:700}
+.table{background:#1d1d1d;border:1px solid #333;border-radius:8px;padding:6px 10px}
+.items{border-top:1px solid #292929;border-bottom:1px solid #292929;padding:8px 0;margin-bottom:12px}
+.item{display:flex;justify-content:space-between;gap:10px;padding:8px 0}
 .item-price{white-space:nowrap}
-
-.total{
-    display:flex;
-    justify-content:space-between;
-    font-size:17px;
-}
-
+.total{display:flex;justify-content:space-between;font-size:17px}
 .total strong{color:#d4af37}
-
-.order-actions{
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-    margin-top:15px;
-}
-
-.status-btn{
-    flex:1;
-    min-width:120px;
-    background:#181818;
-    color:#ddd;
-    border:1px solid #333;
-    border-radius:8px;
-    padding:9px;
-    font-family:inherit;
-    cursor:pointer;
-}
-
-.status-btn:hover{
-    border-color:#d4af37;
-    color:#d4af37;
-}
-
-.empty,.loading{
-    text-align:center;
-    padding:50px;
-    color:#777;
-}
-
-.toast{
-    position:fixed;
-    top:20px;
-    right:50%;
-    transform:translateX(50%);
-    background:#171717;
-    border:1px solid #d4af37;
-    padding:12px 20px;
-    border-radius:10px;
-    opacity:0;
-    transition:.3s;
-    z-index:9999;
-}
-
+.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.status-btn{flex:1;min-width:120px;background:#181818;color:#ddd;border:1px solid #333;border-radius:8px;padding:9px;font-family:inherit;cursor:pointer}
+.status-btn:hover{border-color:#d4af37;color:#d4af37}
+.empty,.loading{text-align:center;padding:50px;color:#777}
+.toast{position:fixed;top:20px;right:50%;transform:translateX(50%);background:#171717;border:1px solid #d4af37;padding:12px 20px;border-radius:10px;opacity:0;transition:.3s;z-index:9999;max-width:90%;text-align:center}
 .toast.show{opacity:1}
-
-/* MENU */
-
-.menu-title{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    flex-wrap:wrap;
-    margin-bottom:20px;
-}
-
-.menu-title h2{
-    color:#d4af37;
-    margin:0;
-}
-
-.gold-btn{
-    background:#d4af37;
-    color:#090909;
-    border:0;
-    border-radius:9px;
-    padding:10px 16px;
-    font-weight:700;
-    cursor:pointer;
-}
-
-.dark-btn{
-    background:#151515;
-    color:#ddd;
-    border:1px solid #333;
-    border-radius:8px;
-    padding:9px 13px;
-    cursor:pointer;
-}
-
-.dark-btn:hover{
-    border-color:#d4af37;
-    color:#d4af37;
-}
-
-.section-card{
-    background:#121212;
-    border:1px solid #292929;
-    border-radius:14px;
-    padding:15px;
-    margin-bottom:15px;
-}
-
+.menu-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.menu-title h2{color:#d4af37;margin:0}
+.gold-btn{background:#d4af37;color:#090909;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer}
+.dark-btn{background:#151515;color:#ddd;border:1px solid #333;border-radius:8px;padding:9px 13px;cursor:pointer}
+.dark-btn:hover{border-color:#d4af37;color:#d4af37}
+.section-card{background:#121212;border:1px solid #292929;border-radius:14px;padding:15px;margin-bottom:15px}
 .section-card.inactive{opacity:.55}
-
-.section-main{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    flex-wrap:wrap;
-}
-
-.section-name{
-    color:#d4af37;
-    font-size:18px;
-    font-weight:700;
-}
-
-.section-actions{
-    display:flex;
-    gap:7px;
-    flex-wrap:wrap;
-}
-
-.subsections{
-    margin-top:14px;
-    padding-top:14px;
-    border-top:1px solid #292929;
-}
-
-.subsection{
-    background:#181818;
-    border:1px solid #303030;
-    border-radius:10px;
-    padding:10px;
-    margin-bottom:8px;
-}
-
-.subsection-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:8px;
-    flex-wrap:wrap;
-}
-
-.sub-name{
-    color:#eee;
-    font-weight:600;
-}
-
+.section-main{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.section-name{color:#d4af37;font-size:18px;font-weight:700}
+.section-actions{display:flex;gap:7px;flex-wrap:wrap}
+.subsections{margin-top:14px;padding-top:14px;border-top:1px solid #292929}
+.subsection{background:#181818;border:1px solid #303030;border-radius:10px;padding:10px;margin-bottom:8px}
+.subsection-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sub-name{color:#eee;font-weight:600}
 .items-box{margin-top:10px}
-
-.menu-item{
-    background:#0d0d0d;
-    border:1px solid #292929;
-    border-radius:10px;
-    padding:12px;
-    margin-top:8px;
-}
-
+.menu-item{background:#0d0d0d;border:1px solid #292929;border-radius:10px;padding:12px;margin-top:8px}
 .menu-item.inactive{opacity:.5}
-
-.menu-item-head{
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-    align-items:center;
-}
-
+.menu-item-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .menu-item-name{font-weight:600}
-
-.menu-item-price{
-    color:#d4af37;
-    white-space:nowrap;
-}
-
-.menu-item-desc{
-    color:#888;
-    font-size:13px;
-    margin-top:5px;
-}
-
-.menu-item-actions{
-    display:flex;
-    gap:7px;
-    flex-wrap:wrap;
-    margin-top:10px;
-}
-
-.small-btn{
-    background:#151515;
-    color:#ccc;
-    border:1px solid #333;
-    border-radius:7px;
-    padding:7px 10px;
-    cursor:pointer;
-}
-
-.small-btn:hover{
-    border-color:#d4af37;
-    color:#d4af37;
-}
-
-.danger-btn:hover{
-    border-color:#e74c3c;
-    color:#e74c3c;
-}
-
-.add-item-btn{
-    width:100%;
-    margin-top:8px;
-    background:#111;
-    color:#d4af37;
-    border:1px dashed #d4af37;
-    border-radius:9px;
-    padding:10px;
-    cursor:pointer;
-    font-family:inherit;
-}
-
+.menu-item-price{color:#d4af37;white-space:nowrap}
+.menu-item-desc{color:#888;font-size:13px;margin-top:5px}
+.menu-item-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.small-btn{background:#151515;color:#ccc;border:1px solid #333;border-radius:7px;padding:7px 10px;cursor:pointer}
+.small-btn:hover{border-color:#d4af37;color:#d4af37}
+.danger-btn:hover{border-color:#e74c3c;color:#e74c3c}
+.add-item-btn{width:100%;margin-top:8px;background:#111;color:#d4af37;border:1px dashed #d4af37;border-radius:9px;padding:10px;cursor:pointer;font-family:inherit}
 .add-sub-btn{margin-top:10px}
-
-/* MODAL */
-
-.modal{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.78);
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    z-index:5000;
-}
-
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px;z-index:5000}
 .modal.show{display:flex}
-
-.modal-box{
-    width:min(520px,100%);
-    max-height:90vh;
-    overflow-y:auto;
-    background:#151515;
-    border:1px solid #444;
-    border-radius:16px;
-    padding:20px;
-}
-
-.modal-box h3{
-    color:#d4af37;
-    margin-top:0;
-}
-
+.modal-box{width:min(520px,100%);max-height:90vh;overflow-y:auto;background:#151515;border:1px solid #444;border-radius:16px;padding:20px}
+.modal-box h3{color:#d4af37;margin-top:0}
 .form-group{margin-bottom:13px}
-
-.form-group label{
-    display:block;
-    color:#aaa;
-    margin-bottom:6px;
-    font-size:13px;
-}
-
-.form-group input,
-.form-group textarea,
-.form-group select{
-    width:100%;
-    padding:11px;
-    background:#090909;
-    color:#fff;
-    border:1px solid #333;
-    border-radius:8px;
-    font-family:inherit;
-    outline:none;
-}
-
-.form-group textarea{
-    min-height:80px;
-    resize:vertical;
-}
-
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus{
-    border-color:#d4af37;
-}
-
-.modal-actions{
-    display:flex;
-    gap:8px;
-    margin-top:18px;
-}
-
+.form-group label{display:block;color:#aaa;margin-bottom:6px;font-size:13px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:11px;background:#090909;color:#fff;border:1px solid #333;border-radius:8px;font-family:inherit;outline:none}
+.form-group textarea{min-height:80px;resize:vertical}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:#d4af37}
+.modal-actions{display:flex;gap:8px;margin-top:18px}
 .modal-actions button{flex:1}
-
-.close-btn{
-    background:#222;
-    color:#aaa;
-    border:1px solid #333;
-    border-radius:8px;
-    padding:10px;
-    cursor:pointer;
-}
-
+.close-btn{background:#222;color:#aaa;border:1px solid #333;border-radius:8px;padding:10px;cursor:pointer}
 .hidden{display:none!important}
 
+/* HAYAT CLUB */
+
+.club-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.club-title h2{color:#d4af37;margin:0}
+.club-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.club-stat{background:#151515;border:1px solid #292929;border-radius:12px;padding:13px;text-align:center}
+.club-stat span{color:#888;font-size:12px}
+.club-stat strong{display:block;color:#d4af37;font-size:21px;margin-top:5px}
+.club-search{width:100%;padding:13px;background:#151515;color:#fff;border:1px solid #333;border-radius:10px;font-family:inherit;outline:none;margin-bottom:15px}
+.club-search:focus{border-color:#d4af37}
+.club-list{display:flex;flex-direction:column;gap:12px}
+.member-card{background:#121212;border:1px solid #292929;border-radius:13px;padding:15px}
+.member-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.member-name{color:#d4af37;font-size:16px;font-weight:700}
+.member-username{color:#888;font-size:12px;direction:ltr;text-align:right}
+.member-details{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.member-detail{background:#191919;border-radius:8px;padding:10px;min-width:0}
+.member-detail span{display:block;color:#888;font-size:11px;margin-bottom:5px}
+.member-detail strong{color:#eee;font-size:13px;overflow-wrap:anywhere}
+.member-points{color:#d4af37!important}
+.club-empty{text-align:center;padding:45px 15px;color:#777;background:#121212;border-radius:12px;border:1px solid #292929}
+
 @media(max-width:600px){
-    .container{padding:12px}
-    .main-tabs{gap:6px}
-    .main-tab{
-        font-size:13px;
-        padding:10px 5px;
-    }
-    .section-main{align-items:flex-start}
-    .section-actions{width:100%}
-    .section-actions button{flex:1}
-    .menu-item-head{align-items:flex-start}
-    .menu-item-actions button{flex:1}
+.container{padding:12px}
+.main-tabs{gap:6px}
+.main-tab{font-size:12px;padding:10px 3px}
+.section-main{align-items:flex-start}
+.section-actions{width:100%}
+.section-actions button{flex:1}
+.menu-item-head{align-items:flex-start}
+.menu-item-actions button{flex:1}
+.club-stats{grid-template-columns:repeat(3,1fr);gap:6px}
+.club-stat{padding:10px 5px}
+.club-stat strong{font-size:17px}
+.member-details{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -542,10 +135,7 @@ button{font-family:inherit}
 <body>
 
 <header class="header">
-<img
-class="logo"
-src="file_000000005f7471fdbdd33eefd3f2e476.png"
->
+<img class="logo" src="file_000000005f7471fdbdd33eefd3f2e476.png" alt="HAYAT">
 <h1>HAYAT COMPLEX</h1>
 <p>پنل مدیریت سفارش‌ها</p>
 </header>
@@ -553,12 +143,9 @@ src="file_000000005f7471fdbdd33eefd3f2e476.png"
 <main class="container">
 
 <div class="main-tabs">
-<button class="main-tab active" onclick="showPanel('ordersPanel',this)">
-📦 سفارش‌ها
-</button>
-<button class="main-tab" onclick="showPanel('menuPanel',this)">
-🍽 مدیریت منو
-</button>
+<button class="main-tab active" onclick="showPanel('ordersPanel',this)">📦 سفارش‌ها</button>
+<button class="main-tab" onclick="showPanel('menuPanel',this)">🍽 مدیریت منو</button>
+<button class="main-tab" onclick="showPanel('clubPanel',this)">👑 اعضای باشگاه</button>
 </div>
 
 <!-- ORDERS -->
@@ -566,69 +153,60 @@ src="file_000000005f7471fdbdd33eefd3f2e476.png"
 <div id="ordersPanel">
 
 <div class="top-bar">
-
 <div class="stats">
-
-<div class="stat">
-<span>کل سفارش‌ها</span>
-<strong id="totalOrders">0</strong>
+<div class="stat"><span>کل سفارش‌ها</span><strong id="totalOrders">0</strong></div>
+<div class="stat"><span>سفارش جدید</span><strong id="newOrders">0</strong></div>
+<div class="stat"><span>در حال آماده‌سازی</span><strong id="preparingOrders">0</strong></div>
 </div>
 
-<div class="stat">
-<span>سفارش جدید</span>
-<strong id="newOrders">0</strong>
-</div>
-
-<div class="stat">
-<span>در حال آماده‌سازی</span>
-<strong id="preparingOrders">0</strong>
-</div>
-
-</div>
-
-<div style="display:flex;gap:8px;">
-
-<button class="refresh" onclick="loadOrders()">
-🔄 بروزرسانی
-</button>
-
-<button class="logout" onclick="logout()">
-خروج
-</button>
-
+<div style="display:flex;gap:8px">
+<button class="refresh" onclick="loadOrders()">🔄 بروزرسانی</button>
+<button class="logout" onclick="logout()">خروج</button>
 </div>
 </div>
 
 <div class="filters">
-
 <button class="filter active" onclick="setFilter('all',this)">همه</button>
 <button class="filter" onclick="setFilter('new',this)">🟡 جدید</button>
 <button class="filter" onclick="setFilter('preparing',this)">🔵 آماده‌سازی</button>
 <button class="filter" onclick="setFilter('ready',this)">🟢 آماده شد</button>
 <button class="filter" onclick="setFilter('cancelled',this)">🔴 لغو شده</button>
-
 </div>
 
 <div id="orders" class="orders">
 <div class="loading">در حال دریافت سفارش‌ها...</div>
 </div>
-
 </div>
 
 <!-- MENU -->
 
 <div id="menuPanel" style="display:none">
-
 <div class="menu-title">
 <h2>🍽 مدیریت منو</h2>
-
-<button class="gold-btn" onclick="openAddMainSectionModal()">
-➕ افزودن تب اصلی
-</button>
+<button class="gold-btn" onclick="openAddMainSectionModal()">➕ افزودن تب اصلی</button>
+</div>
+<div id="menuSections"><div class="loading">در حال دریافت بخش‌های منو...</div></div>
 </div>
 
-<div id="menuSections">
-<div class="loading">در حال دریافت بخش‌های منو...</div>
+<!-- CLUB -->
+
+<div id="clubPanel" style="display:none">
+
+<div class="club-title">
+<h2>👑 اعضای باشگاه مشتریان</h2>
+<button class="refresh" onclick="loadClubMembers()">🔄 بروزرسانی</button>
+</div>
+
+<div class="club-stats">
+<div class="club-stat"><span>تعداد اعضا</span><strong id="clubTotalMembers">۰</strong></div>
+<div class="club-stat"><span>مجموع امتیازها</span><strong id="clubTotalPoints">۰</strong></div>
+<div class="club-stat"><span>سفارش اعضا</span><strong id="clubTotalOrders">۰</strong></div>
+</div>
+
+<input id="clubSearch" class="club-search" type="text" placeholder="🔍 جست‌وجو نام، موبایل یا نام کاربری..." oninput="filterClubMembers()">
+
+<div id="clubMembers" class="club-list">
+<div class="loading">در حال دریافت اعضای باشگاه...</div>
 </div>
 
 </div>
@@ -650,20 +228,11 @@ src="file_000000005f7471fdbdd33eefd3f2e476.png"
 
 /* SUPABASE */
 
-const SUPABASE_URL =
-"https://lryoqddbyasdtjdrwpvx.supabase.co";
+const SUPABASE_URL = "https://lryoqddbyasdtjdrwpvx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pZbQaJ78di1MH3PUcJfeyw_0vPl43k9";
+const ADMIN_UID = "c7916c81-caaa-4050-bcae-9d0546bebb96";
 
-const SUPABASE_KEY =
-"sb_publishable_pZbQaJ78di1MH3PUcJfeyw_0vPl43k9";
-
-const ADMIN_UID =
-"c7916c81-caaa-4050-bcae-9d0546bebb96";
-
-const supabaseClient =
-window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 /* GLOBAL */
 
@@ -671,13 +240,13 @@ let orders = [];
 let currentFilter = "all";
 let menuSections = [];
 let menuItems = [];
+let clubMembers = [];
 
 /* ADMIN CHECK */
 
 async function checkAdmin(){
 
-    const {data,error} =
-        await supabaseClient.auth.getSession();
+    const {data,error} = await supabaseClient.auth.getSession();
 
     if(error || !data.session){
         window.location.href = "login.html";
@@ -699,8 +268,7 @@ async function loadOrders(){
 
     if(!await checkAdmin()) return;
 
-    const {data,error} =
-        await supabaseClient
+    const {data,error} = await supabaseClient
         .from("orders")
         .select("*")
         .order("created_at",{ascending:false});
@@ -712,32 +280,28 @@ async function loadOrders(){
     }
 
     orders = data || [];
-
     updateStats();
     renderOrders();
 }
 
 function updateStats(){
 
-    document.getElementById("totalOrders").innerText =
-        orders.length;
+    document.getElementById("totalOrders").innerText = formatNumber(orders.length);
 
     document.getElementById("newOrders").innerText =
-        orders.filter(o => o.status === "new").length;
+        formatNumber(orders.filter(o => o.status === "new").length);
 
     document.getElementById("preparingOrders").innerText =
-        orders.filter(o => o.status === "preparing").length;
+        formatNumber(orders.filter(o => o.status === "preparing").length);
 }
 
 function setFilter(filter,btn){
 
     currentFilter = filter;
 
-    document.querySelectorAll(".filter")
-    .forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
 
     btn.classList.add("active");
-
     renderOrders();
 }
 
@@ -752,20 +316,15 @@ function renderOrders(){
     }
 
     if(list.length === 0){
-        container.innerHTML = `
-            <div class="empty">📋 سفارشی وجود ندارد</div>
-        `;
+        container.innerHTML = `<div class="empty">📋 سفارشی وجود ندارد</div>`;
         return;
     }
 
     container.innerHTML = "";
-
     list.forEach(order => {
         container.innerHTML += createOrderHTML(order);
     });
 }
-
-/* ORDER DISPLAY */
 
 function createOrderHTML(order){
 
@@ -773,10 +332,7 @@ function createOrderHTML(order){
 
     (order.items || []).forEach(item => {
 
-        const quantity = Number(
-            item.qty ?? item.quantity ?? 1
-        );
-
+        const quantity = Number(item.qty ?? item.quantity ?? 1);
         const price = Number(item.price || 0);
         const itemTotal = price * quantity;
 
@@ -785,79 +341,38 @@ function createOrderHTML(order){
                 <div>
                     ${escapeHTML(item.name)}
                     <br>
-                    <small>
-                        تعداد:
-                        ${quantity.toLocaleString("fa-IR")}
-                    </small>
+                    <small>تعداد: ${formatNumber(quantity)}</small>
                 </div>
-                <div class="item-price">
-                    ${formatNumber(itemTotal)} تومان
-                </div>
+                <div class="item-price">${formatNumber(itemTotal)} تومان</div>
             </div>
         `;
     });
 
     return `
         <div class="order ${escapeHTML(order.status)}">
-
             <div class="order-head">
                 <div>
-                    <span class="order-id">
-                        سفارش #${escapeHTML(String(order.id))}
-                    </span>
+                    <span class="order-id">سفارش #${escapeHTML(String(order.id))}</span>
                     <br>
                     <small>${formatDate(order.created_at)}</small>
                 </div>
-
-                <div class="table">
-                    🪑 میز:
-                    ${escapeHTML(order.table_number)}
-                </div>
+                <div class="table">🪑 میز: ${escapeHTML(order.table_number)}</div>
             </div>
 
-            <div class="items">
-                ${items}
-            </div>
+            <div class="items">${items}</div>
 
             <div class="total">
                 <span>مبلغ کل</span>
-                <strong>
-                    ${formatNumber(order.total_price)} تومان
-                </strong>
+                <strong>${formatNumber(order.total_price)} تومان</strong>
             </div>
 
             <div class="order-actions">
-
-                <button class="status-btn"
-                onclick="changeStatus(${JSON.stringify(order.id)},'new')">
-                    🟡 جدید
-                </button>
-
-                <button class="status-btn"
-                onclick="changeStatus(${JSON.stringify(order.id)},'preparing')">
-                    🔵 آماده‌سازی
-                </button>
-
-                <button class="status-btn"
-                onclick="changeStatus(${JSON.stringify(order.id)},'ready')">
-                    🟢 آماده شد
-                </button>
-
-                <button class="status-btn"
-                onclick="changeStatus(${JSON.stringify(order.id)},'cancelled')">
-                    🔴 لغو
-                </button>
-
-                <button class="status-btn"
-                onclick="printInvoice(${JSON.stringify(order.id)})">
-                    🖨 چاپ فاکتور
-                </button>
-
-                <button class="status-btn"
-                onclick="deleteOrder(${JSON.stringify(order.id)})">
-                    🗑 حذف
-                </button>
-
+                <button class="status-btn" onclick="changeStatus(${JSON.stringify(order.id)},'new')">🟡 جدید</button>
+                <button class="status-btn" onclick="changeStatus(${JSON.stringify(order.id)},'preparing')">🔵 آماده‌سازی</button>
+                <button class="status-btn" onclick="changeStatus(${JSON.stringify(order.id)},'ready')">🟢 آماده شد</button>
+                <button class="status-btn" onclick="changeStatus(${JSON.stringify(order.id)},'cancelled')">🔴 لغو</button>
+                <button class="status-btn" onclick="printInvoice(${JSON.stringify(order.id)})">🖨 چاپ فاکتور</button>
+                <button class="status-btn" onclick="deleteOrder(${JSON.stringify(order.id)})">🗑 حذف</button>
             </div>
         </div>
     `;
@@ -867,43 +382,29 @@ function createOrderHTML(order){
 
 async function changeStatus(id,status){
 
-    // آماده‌شدن سفارش: ثبت وضعیت و امتیاز در دیتابیس
     if(status === "ready"){
 
         const {data,error} = await supabaseClient.rpc(
             "hayat_mark_order_ready",
-            {
-                p_order_id:String(id)
-            }
+            {p_order_id:String(id)}
         );
 
         if(error){
-
             console.error("HAYAT CLUB POINT ERROR:",error);
-
             showToast("❌ ثبت آماده‌شدن سفارش انجام نشد");
-
             return;
         }
 
-        const order = orders.find(
-            o => String(o.id) === String(id)
-        );
+        const order = orders.find(o => String(o.id) === String(id));
 
-        if(order){
-            order.status = "ready";
-        }
+        if(order) order.status = "ready";
 
         updateStats();
         renderOrders();
 
         if(data?.awarded){
 
-            const points = Number(data.points || 0);
-
-            showToast(
-                `✅ سفارش آماده شد؛ ${formatNumber(points)} امتیاز به مشتری اضافه شد`
-            );
+            showToast(`✅ سفارش آماده شد؛ ${formatNumber(data.points)} امتیاز به مشتری اضافه شد`);
 
         }else if(data?.message === "سفارش مهمان است"){
 
@@ -918,31 +419,23 @@ async function changeStatus(id,status){
         return;
     }
 
-    // سایر وضعیت‌ها مثل قبل
-
     const {error} = await supabaseClient
         .from("orders")
         .update({status:status})
         .eq("id",id);
 
     if(error){
-
         console.error(error);
         showToast("❌ تغییر وضعیت نشد");
         return;
     }
 
-    const order = orders.find(
-        o => String(o.id) === String(id)
-    );
+    const order = orders.find(o => String(o.id) === String(id));
 
-    if(order){
-        order.status = status;
-    }
+    if(order) order.status = status;
 
     updateStats();
     renderOrders();
-
     showToast("✅ وضعیت تغییر کرد");
 }
 
@@ -967,16 +460,184 @@ async function deleteOrder(id){
 
     updateStats();
     renderOrders();
-
     showToast("🗑 حذف شد");
+}
+
+/* HAYAT CLUB MEMBERS */
+
+async function loadClubMembers(){
+
+    if(!await checkAdmin()) return;
+
+    const container = document.getElementById("clubMembers");
+
+    container.innerHTML = `<div class="loading">در حال دریافت اطلاعات اعضا...</div>`;
+
+    try{
+
+        const {data:customers,error:customerError} = await supabaseClient
+            .from("hayat_customers")
+            .select("id,full_name,phone,username,created_at")
+            .order("created_at",{ascending:false});
+
+        if(customerError) throw customerError;
+
+        const {data:transactions,error:pointsError} = await supabaseClient
+            .from("hayat_points_transactions")
+            .select("customer_id,points");
+
+        if(pointsError) throw pointsError;
+
+        const {data:memberOrders,error:ordersError} = await supabaseClient
+            .from("orders")
+            .select("customer_id")
+            .not("customer_id","is",null);
+
+        if(ordersError) throw ordersError;
+
+        const pointsMap = {};
+
+        (transactions || []).forEach(transaction => {
+
+            const id = transaction.customer_id;
+
+            if(!id) return;
+
+            pointsMap[id] = (pointsMap[id] || 0) + Number(transaction.points || 0);
+        });
+
+        const ordersMap = {};
+
+        (memberOrders || []).forEach(order => {
+
+            const id = order.customer_id;
+
+            if(!id) return;
+
+            ordersMap[id] = (ordersMap[id] || 0) + 1;
+        });
+
+        clubMembers = (customers || []).map(member => ({
+
+            ...member,
+            points:pointsMap[member.id] || 0,
+            orderCount:ordersMap[member.id] || 0
+
+        }));
+
+        updateClubStats();
+        filterClubMembers();
+
+    }catch(error){
+
+        console.error("HAYAT CLUB MEMBERS ERROR:",error);
+
+        container.innerHTML = `
+            <div class="club-empty">
+                ❌ دریافت اطلاعات اعضا انجام نشد.
+                <br><br>
+                لطفاً دسترسی جدول‌های باشگاه را در Supabase بررسی کن.
+            </div>
+        `;
+
+        showToast("❌ دریافت اعضای باشگاه ناموفق بود");
+    }
+}
+
+function updateClubStats(){
+
+    const totalPoints = clubMembers.reduce(
+        (sum,member) => sum + Number(member.points || 0),0
+    );
+
+    const totalOrders = clubMembers.reduce(
+        (sum,member) => sum + Number(member.orderCount || 0),0
+    );
+
+    document.getElementById("clubTotalMembers").innerText =
+        formatNumber(clubMembers.length);
+
+    document.getElementById("clubTotalPoints").innerText =
+        formatNumber(totalPoints);
+
+    document.getElementById("clubTotalOrders").innerText =
+        formatNumber(totalOrders);
+}
+
+function filterClubMembers(){
+
+    const search = document.getElementById("clubSearch").value.trim().toLowerCase();
+
+    const filtered = clubMembers.filter(member => {
+
+        const name = String(member.full_name || "").toLowerCase();
+        const phone = String(member.phone || "").toLowerCase();
+        const username = String(member.username || "").toLowerCase();
+
+        return name.includes(search) || phone.includes(search) || username.includes(search);
+    });
+
+    renderClubMembers(filtered);
+}
+
+function renderClubMembers(members){
+
+    const container = document.getElementById("clubMembers");
+
+    if(members.length === 0){
+
+        container.innerHTML = `
+            <div class="club-empty">👥 عضوی با این مشخصات پیدا نشد.</div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = members.map((member,index) => `
+        <div class="member-card">
+
+            <div class="member-head">
+                <div class="member-name">
+                    ${formatNumber(index + 1)}. ${escapeHTML(member.full_name || "بدون نام")}
+                </div>
+
+                <div class="member-username">
+                    @${escapeHTML(member.username || "-")}
+                </div>
+            </div>
+
+            <div class="member-details">
+
+                <div class="member-detail">
+                    <span>📱 شماره موبایل</span>
+                    <strong>${escapeHTML(member.phone || "-")}</strong>
+                </div>
+
+                <div class="member-detail">
+                    <span>⭐ امتیاز فعلی</span>
+                    <strong class="member-points">${formatNumber(member.points)} امتیاز</strong>
+                </div>
+
+                <div class="member-detail">
+                    <span>📦 تعداد سفارش‌ها</span>
+                    <strong>${formatNumber(member.orderCount)}</strong>
+                </div>
+
+                <div class="member-detail">
+                    <span>📅 تاریخ عضویت</span>
+                    <strong>${formatDate(member.created_at)}</strong>
+                </div>
+
+            </div>
+        </div>
+    `).join("");
 }
 
 /* MENU SECTIONS */
 
 async function loadMenu(){
 
-    const {data:sections,error:sectionError} =
-        await supabaseClient
+    const {data:sections,error:sectionError} = await supabaseClient
         .from("menu_sections")
         .select("*")
         .order("sort_order",{ascending:true});
@@ -987,8 +648,7 @@ async function loadMenu(){
         return;
     }
 
-    const {data:items,error:itemError} =
-        await supabaseClient
+    const {data:items,error:itemError} = await supabaseClient
         .from("menu_items")
         .select("*")
         .order("id",{ascending:true});
@@ -1016,9 +676,7 @@ function renderMenu(){
     const mains = menuSections.filter(s => !s.parent_id);
 
     if(mains.length === 0){
-        container.innerHTML = `
-            <div class="empty">هیچ تب اصلی وجود ندارد.</div>
-        `;
+        container.innerHTML = `<div class="empty">هیچ تب اصلی وجود ندارد.</div>`;
         return;
     }
 
@@ -1028,15 +686,10 @@ function renderMenu(){
 
         const children = menuSections
             .filter(s => s.parent_id === main.id)
-            .sort((a,b) =>
-                Number(a.sort_order || 0) -
-                Number(b.sort_order || 0)
-            );
+            .sort((a,b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));
 
         const mainItems = menuItems.filter(
-            item =>
-                item.category === main.name &&
-                !item.subcategory
+            item => item.category === main.name && !item.subcategory
         );
 
         let childrenHTML = "";
@@ -1044,9 +697,7 @@ function renderMenu(){
         children.forEach(child => {
 
             const childItems = menuItems.filter(
-                item =>
-                    item.category === main.name &&
-                    item.subcategory === child.name
+                item => item.category === main.name && item.subcategory === child.name
             );
 
             childrenHTML += `
@@ -1061,30 +712,22 @@ function renderMenu(){
 
                         <div class="section-actions">
 
-                            <button class="small-btn"
-                            onclick="editSection('${child.id}')">
-                                ✏️ ویرایش
-                            </button>
+                            <button class="small-btn" onclick="editSection('${child.id}')">✏️ ویرایش</button>
 
-                            <button class="small-btn"
-                            onclick="toggleSection('${child.id}',${child.active})">
+                            <button class="small-btn" onclick="toggleSection('${child.id}',${child.active})">
                                 ${child.active ? "⏸ غیرفعال" : "▶️ فعال"}
                             </button>
 
-                            <button class="small-btn danger-btn"
-                            onclick="deleteSection('${child.id}')">
-                                🗑 حذف
-                            </button>
+                            <button class="small-btn danger-btn" onclick="deleteSection('${child.id}')">🗑 حذف</button>
 
                         </div>
                     </div>
 
                     <div class="items-box">
 
-                        ${renderItemsHTML(childItems,main.name,child.name)}
+                        ${renderItemsHTML(childItems)}
 
-                        <button class="add-item-btn"
-                        onclick="openAddItemModal('${main.id}','${child.id}')">
+                        <button class="add-item-btn" onclick="openAddItemModal('${main.id}','${child.id}')">
                             ➕ افزودن آیتم به «${escapeHTML(child.name)}»
                         </button>
 
@@ -1105,35 +748,21 @@ function renderMenu(){
                         </div>
 
                         <small style="color:#777">
-                            ${
-                                children.length
-                                ? children.length + " زیرتب"
-                                : "بدون زیرتب"
-                            }
+                            ${children.length ? children.length + " زیرتب" : "بدون زیرتب"}
                         </small>
                     </div>
 
                     <div class="section-actions">
 
-                        <button class="dark-btn"
-                        onclick="editSection('${main.id}')">
-                            ✏️ ویرایش
-                        </button>
+                        <button class="dark-btn" onclick="editSection('${main.id}')">✏️ ویرایش</button>
 
-                        <button class="dark-btn"
-                        onclick="toggleSection('${main.id}',${main.active})">
+                        <button class="dark-btn" onclick="toggleSection('${main.id}',${main.active})">
                             ${main.active ? "⏸ غیرفعال" : "▶️ فعال"}
                         </button>
 
-                        <button class="dark-btn"
-                        onclick="openAddSubSectionModal('${main.id}')">
-                            ➕ افزودن زیرتب
-                        </button>
+                        <button class="dark-btn" onclick="openAddSubSectionModal('${main.id}')">➕ افزودن زیرتب</button>
 
-                        <button class="dark-btn danger-btn"
-                        onclick="deleteSection('${main.id}')">
-                            🗑 حذف
-                        </button>
+                        <button class="dark-btn danger-btn" onclick="deleteSection('${main.id}')">🗑 حذف</button>
 
                     </div>
                 </div>
@@ -1142,21 +771,14 @@ function renderMenu(){
                     children.length === 0
                     ? `
                         <div class="items-box">
-                            ${renderItemsHTML(mainItems,main.name,"")}
+                            ${renderItemsHTML(mainItems)}
 
-                            <button class="add-item-btn"
-                            onclick="openAddItemModal('${main.id}','')">
+                            <button class="add-item-btn" onclick="openAddItemModal('${main.id}','')">
                                 ➕ افزودن آیتم به ${escapeHTML(main.name)}
                             </button>
                         </div>
                     `
-                    : ""
-                }
-
-                ${
-                    children.length
-                    ? `<div class="subsections">${childrenHTML}</div>`
-                    : ""
+                    : `<div class="subsections">${childrenHTML}</div>`
                 }
 
             </div>
@@ -1164,7 +786,7 @@ function renderMenu(){
     });
 }
 
-function renderItemsHTML(items,mainName,subName){
+function renderItemsHTML(items){
 
     let html = "";
 
@@ -1176,48 +798,30 @@ function renderItemsHTML(items,mainName,subName){
                 <div class="menu-item-head">
 
                     <div>
-                        <div class="menu-item-name">
-                            ${escapeHTML(item.name)}
-                        </div>
+                        <div class="menu-item-name">${escapeHTML(item.name)}</div>
 
                         ${
                             item.description
-                            ? `
-                                <div class="menu-item-desc">
-                                    ${escapeHTML(item.description)}
-                                </div>
-                            `
+                            ? `<div class="menu-item-desc">${escapeHTML(item.description)}</div>`
                             : ""
                         }
                     </div>
 
-                    <div class="menu-item-price">
-                        ${formatNumber(item.price)} تومان
-                    </div>
+                    <div class="menu-item-price">${formatNumber(item.price)} تومان</div>
 
                 </div>
 
                 <div class="menu-item-actions">
 
-                    <button class="small-btn"
-                    onclick="editItem(${item.id})">
-                        ✏️ ویرایش
-                    </button>
+                    <button class="small-btn" onclick="editItem(${item.id})">✏️ ویرایش</button>
 
-                    <button class="small-btn"
-                    onclick="quickPrice(${item.id},${item.price})">
-                        💰 قیمت
-                    </button>
+                    <button class="small-btn" onclick="quickPrice(${item.id},${item.price})">💰 قیمت</button>
 
-                    <button class="small-btn"
-                    onclick="toggleItem(${item.id},${item.active})">
+                    <button class="small-btn" onclick="toggleItem(${item.id},${item.active})">
                         ${item.active ? "⏸ غیرفعال" : "▶️ فعال"}
                     </button>
 
-                    <button class="small-btn danger-btn"
-                    onclick="deleteItem(${item.id})">
-                        🗑 حذف
-                    </button>
+                    <button class="small-btn danger-btn" onclick="deleteItem(${item.id})">🗑 حذف</button>
 
                 </div>
             </div>
@@ -1225,11 +829,7 @@ function renderItemsHTML(items,mainName,subName){
     });
 
     if(items.length === 0){
-        html += `
-            <div style="color:#666;padding:10px 2px;font-size:13px">
-                هنوز آیتمی در این بخش وجود ندارد.
-            </div>
-        `;
+        html += `<div style="color:#666;padding:10px 2px;font-size:13px">هنوز آیتمی در این بخش وجود ندارد.</div>`;
     }
 
     return html;
@@ -1239,9 +839,7 @@ function renderItemsHTML(items,mainName,subName){
 
 function openAddMainSectionModal(){
 
-    openModal(
-        "➕ افزودن تب اصلی",
-        `
+    openModal("➕ افزودن تب اصلی",`
         <div class="form-group">
             <label>نام تب اصلی</label>
             <input id="newMainName" placeholder="مثلاً دسر">
@@ -1251,8 +849,7 @@ function openAddMainSectionModal(){
             <button class="gold-btn" onclick="addMainSection()">افزودن</button>
             <button class="close-btn" onclick="closeModal()">انصراف</button>
         </div>
-        `
-    );
+    `);
 }
 
 async function addMainSection(){
@@ -1264,11 +861,7 @@ async function addMainSection(){
         return;
     }
 
-    const duplicate = menuSections.some(
-        s => !s.parent_id && s.name === name
-    );
-
-    if(duplicate){
+    if(menuSections.some(s => !s.parent_id && s.name === name)){
         showToast("⚠️ این تب قبلاً وجود دارد");
         return;
     }
@@ -1281,12 +874,7 @@ async function addMainSection(){
 
     const {error} = await supabaseClient
         .from("menu_sections")
-        .insert({
-            name:name,
-            parent_id:null,
-            sort_order:maxSort + 1,
-            active:true
-        });
+        .insert({name,parent_id:null,sort_order:maxSort + 1,active:true});
 
     if(error){
         console.error(error);
@@ -1307,9 +895,7 @@ function openAddSubSectionModal(parentId){
 
     if(!parent) return;
 
-    openModal(
-        "➕ افزودن زیرتب",
-        `
+    openModal("➕ افزودن زیرتب",`
         <div style="color:#888;margin-bottom:15px">
             تب اصلی:
             <strong style="color:#d4af37">${escapeHTML(parent.name)}</strong>
@@ -1324,8 +910,7 @@ function openAddSubSectionModal(parentId){
             <button class="gold-btn" onclick="addSubSection('${parentId}')">افزودن</button>
             <button class="close-btn" onclick="closeModal()">انصراف</button>
         </div>
-        `
-    );
+    `);
 }
 
 async function addSubSection(parentId){
@@ -1341,11 +926,7 @@ async function addSubSection(parentId){
         return;
     }
 
-    const duplicate = menuSections.some(
-        s => s.parent_id === parentId && s.name === name
-    );
-
-    if(duplicate){
+    if(menuSections.some(s => s.parent_id === parentId && s.name === name)){
         showToast("⚠️ این زیرتب قبلاً وجود دارد");
         return;
     }
@@ -1358,12 +939,7 @@ async function addSubSection(parentId){
 
     const {error} = await supabaseClient
         .from("menu_sections")
-        .insert({
-            name:name,
-            parent_id:parentId,
-            sort_order:maxSort + 1,
-            active:true
-        });
+        .insert({name,parent_id:parentId,sort_order:maxSort + 1,active:true});
 
     if(error){
         console.error(error);
@@ -1384,9 +960,7 @@ function editSection(id){
 
     if(!section) return;
 
-    openModal(
-        "✏️ ویرایش تب",
-        `
+    openModal("✏️ ویرایش تب",`
         <div class="form-group">
             <label>نام جدید</label>
             <input id="editSectionName" value="${escapeAttribute(section.name)}">
@@ -1396,8 +970,7 @@ function editSection(id){
             <button class="gold-btn" onclick="saveSectionEdit('${id}')">ذخیره</button>
             <button class="close-btn" onclick="closeModal()">انصراف</button>
         </div>
-        `
-    );
+    `);
 }
 
 async function saveSectionEdit(id){
@@ -1418,14 +991,7 @@ async function saveSectionEdit(id){
         return;
     }
 
-    const duplicate = menuSections.some(
-        s =>
-            s.id !== id &&
-            s.parent_id === section.parent_id &&
-            s.name === newName
-    );
-
-    if(duplicate){
+    if(menuSections.some(s => s.id !== id && s.parent_id === section.parent_id && s.name === newName)){
         showToast("⚠️ این نام قبلاً وجود دارد");
         return;
     }
@@ -1495,7 +1061,6 @@ async function toggleSection(id,status){
     }
 
     showToast(!status ? "✅ تب فعال شد" : "⏸ تب غیرفعال شد");
-
     await loadMenu();
 }
 
@@ -1523,9 +1088,7 @@ async function deleteSection(id){
         const parent = menuSections.find(s => s.id === section.parent_id);
 
         if(parent){
-            query = query
-                .eq("category",parent.name)
-                .eq("subcategory",section.name);
+            query = query.eq("category",parent.name).eq("subcategory",section.name);
         }
 
     }else{
@@ -1571,23 +1134,15 @@ function openAddItemModal(mainId,subId){
 
     if(!main) return;
 
-    const sub = subId
-        ? menuSections.find(s => s.id === subId)
-        : null;
+    const sub = subId ? menuSections.find(s => s.id === subId) : null;
 
     openModal(
-        sub
-        ? `➕ افزودن آیتم به «${sub.name}»`
-        : `➕ افزودن آیتم به «${main.name}»`,
+        sub ? `➕ افزودن آیتم به «${sub.name}»` : `➕ افزودن آیتم به «${main.name}»`,
         `
         <div style="color:#888;margin-bottom:15px;line-height:2">
             تب:
             <strong style="color:#d4af37">${escapeHTML(main.name)}</strong>
-            ${
-                sub
-                ? `<br>زیرتب: <strong style="color:#fff">${escapeHTML(sub.name)}</strong>`
-                : ""
-            }
+            ${sub ? `<br>زیرتب: <strong style="color:#fff">${escapeHTML(sub.name)}</strong>` : ""}
         </div>
 
         <div class="form-group">
@@ -1624,16 +1179,11 @@ async function addMenuItem(mainId,subId){
 
     if(!main) return;
 
-    const sub = subId
-        ? menuSections.find(s => s.id === subId)
-        : null;
+    const sub = subId ? menuSections.find(s => s.id === subId) : null;
 
     const name = document.getElementById("newItemName").value.trim();
-
     const price = Number(document.getElementById("newItemPrice").value);
-
     const description = document.getElementById("newItemDescription").value.trim();
-
     const sortOrder = Number(document.getElementById("newItemSort").value) || 0;
 
     if(!name){
@@ -1646,11 +1196,10 @@ async function addMenuItem(mainId,subId){
         return;
     }
 
-    const existing = menuItems.some(
-        item =>
-            item.name === name &&
-            item.category === main.name &&
-            (item.subcategory || "") === (sub ? sub.name : "")
+    const existing = menuItems.some(item =>
+        item.name === name &&
+        item.category === main.name &&
+        (item.subcategory || "") === (sub ? sub.name : "")
     );
 
     if(existing){
@@ -1659,11 +1208,11 @@ async function addMenuItem(mainId,subId){
     }
 
     const itemData = {
-        name:name,
-        price:price,
+        name,
+        price,
         category:main.name,
         subcategory:sub ? sub.name : null,
-        description:description ? description : null,
+        description:description || null,
         active:true,
         sort_order:sortOrder
     };
@@ -1691,9 +1240,7 @@ function editItem(id){
 
     if(!item) return;
 
-    openModal(
-        "✏️ ویرایش آیتم",
-        `
+    openModal("✏️ ویرایش آیتم",`
         <div class="form-group">
             <label>نام آیتم</label>
             <input id="editItemName" value="${escapeAttribute(item.name)}">
@@ -1718,18 +1265,14 @@ function editItem(id){
             <button class="gold-btn" onclick="saveItemEdit(${id})">ذخیره</button>
             <button class="close-btn" onclick="closeModal()">انصراف</button>
         </div>
-        `
-    );
+    `);
 }
 
 async function saveItemEdit(id){
 
     const name = document.getElementById("editItemName").value.trim();
-
     const price = Number(document.getElementById("editItemPrice").value);
-
     const description = document.getElementById("editItemDescription").value.trim();
-
     const sortOrder = Number(document.getElementById("editItemSort").value) || 0;
 
     if(!name){
@@ -1745,9 +1288,9 @@ async function saveItemEdit(id){
     const {error} = await supabaseClient
         .from("menu_items")
         .update({
-            name:name,
-            price:price,
-            description:description ? description : null,
+            name,
+            price,
+            description:description || null,
             sort_order:sortOrder
         })
         .eq("id",id);
@@ -1767,9 +1310,7 @@ async function saveItemEdit(id){
 
 function quickPrice(id,currentPrice){
 
-    openModal(
-        "💰 تغییر قیمت",
-        `
+    openModal("💰 تغییر قیمت",`
         <div class="form-group">
             <label>قیمت جدید</label>
             <input id="quickPriceInput" type="number" min="0" value="${Number(currentPrice || 0)}">
@@ -1779,8 +1320,7 @@ function quickPrice(id,currentPrice){
             <button class="gold-btn" onclick="saveQuickPrice(${id})">ذخیره</button>
             <button class="close-btn" onclick="closeModal()">انصراف</button>
         </div>
-        `
-    );
+    `);
 }
 
 async function saveQuickPrice(id){
@@ -1794,7 +1334,7 @@ async function saveQuickPrice(id){
 
     const {error} = await supabaseClient
         .from("menu_items")
-        .update({price:price})
+        .update({price})
         .eq("id",id);
 
     if(error){
@@ -1824,7 +1364,6 @@ async function toggleItem(id,status){
     }
 
     showToast(!status ? "▶️ آیتم فعال شد" : "⏸ آیتم غیرفعال شد");
-
     await loadMenu();
 }
 
@@ -1858,9 +1397,7 @@ async function deleteItem(id){
 function openModal(title,content){
 
     document.getElementById("modalTitle").innerText = title;
-
     document.getElementById("modalContent").innerHTML = content;
-
     document.getElementById("modal").classList.add("show");
 
     setTimeout(() => {
@@ -1872,7 +1409,6 @@ function openModal(title,content){
 function closeModal(){
 
     document.getElementById("modal").classList.remove("show");
-
     document.getElementById("modalContent").innerHTML = "";
 }
 
@@ -1883,7 +1419,6 @@ document.getElementById("modal").addEventListener("click",function(e){
 /* HELPERS */
 
 function formatNumber(num){
-
     return Number(num || 0).toLocaleString("fa-IR");
 }
 
@@ -1913,7 +1448,6 @@ function showToast(msg){
     const toast = document.getElementById("toast");
 
     toast.innerText = msg;
-
     toast.classList.add("show");
 
     setTimeout(() => {
@@ -1926,7 +1460,6 @@ function showToast(msg){
 async function logout(){
 
     await supabaseClient.auth.signOut();
-
     window.location.href = "login.html";
 }
 
@@ -1942,12 +1475,8 @@ function printInvoice(id){
 
     (order.items || []).forEach(item => {
 
-        const quantity = Number(
-            item.qty ?? item.quantity ?? 1
-        );
-
+        const quantity = Number(item.qty ?? item.quantity ?? 1);
         const price = Number(item.price || 0);
-
         const total = price * quantity;
 
         rows += `
@@ -1958,11 +1487,7 @@ function printInvoice(id){
                 </div>
 
                 <div class="item-bottom">
-                    <span>
-                        ${quantity.toLocaleString("fa-IR")}
-                        ×
-                        ${formatNumber(price)}
-                    </span>
+                    <span>${formatNumber(quantity)} × ${formatNumber(price)}</span>
                     <span>تومان</span>
                 </div>
             </div>
@@ -1971,16 +1496,13 @@ function printInvoice(id){
 
     const date = order.created_at
         ? new Date(order.created_at).toLocaleDateString("fa-IR",{
-            year:"numeric",
-            month:"2-digit",
-            day:"2-digit"
+            year:"numeric",month:"2-digit",day:"2-digit"
         })
         : "";
 
     const time = order.created_at
         ? new Date(order.created_at).toLocaleTimeString("fa-IR",{
-            hour:"2-digit",
-            minute:"2-digit"
+            hour:"2-digit",minute:"2-digit"
         })
         : "";
 
@@ -2001,167 +1523,32 @@ function printInvoice(id){
 
 <style>
 *{box-sizing:border-box}
-
-html,body{
-    margin:0;
-    padding:0;
-}
-
-body{
-    width:80mm;
-    margin:0 auto;
-    padding:7mm 5mm;
-    background:#fff;
-    color:#111;
-    font-family:Tahoma,Arial,sans-serif;
-    direction:rtl;
-    -webkit-print-color-adjust:exact;
-    print-color-adjust:exact;
-}
-
-.header{
-    text-align:center;
-    padding-bottom:14px;
-    border-bottom:1px dashed #555;
-}
-
-.logo{
-    width:52px;
-    height:52px;
-    object-fit:contain;
-    display:block;
-    margin:0 auto 8px;
-}
-
-.brand{
-    font-size:20px;
-    font-weight:900;
-    letter-spacing:1px;
-    margin-bottom:3px;
-}
-
-.subtitle{
-    font-size:11px;
-    color:#222;
-    font-weight:700;
-}
-
-.order-info{
-    padding:13px 0;
-    border-bottom:1px dashed #555;
-}
-
-.info-row{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    font-size:12px;
-    font-weight:700;
-    margin:7px 0;
-}
-
-.info-label{
-    color:#111;
-    font-weight:700;
-}
-
-.info-value{
-    color:#000;
-    font-weight:900;
-}
-
+html,body{margin:0;padding:0}
+body{width:80mm;margin:0 auto;padding:7mm 5mm;background:#fff;color:#111;font-family:Tahoma,Arial,sans-serif;direction:rtl;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.header{text-align:center;padding-bottom:14px;border-bottom:1px dashed #555}
+.logo{width:52px;height:52px;object-fit:contain;display:block;margin:0 auto 8px}
+.brand{font-size:20px;font-weight:900;letter-spacing:1px;margin-bottom:3px}
+.subtitle{font-size:11px;color:#222;font-weight:700}
+.order-info{padding:13px 0;border-bottom:1px dashed #555}
+.info-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:700;margin:7px 0}
+.info-label{color:#111;font-weight:700}
+.info-value{color:#000;font-weight:900}
 .items{padding:6px 0}
-
-.item{
-    padding:10px 0;
-    border-bottom:1px solid #ddd;
-}
-
+.item{padding:10px 0;border-bottom:1px solid #ddd}
 .item:last-child{border-bottom:none}
-
-.item-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    gap:8px;
-}
-
-.item-name{
-    font-size:12px;
-    font-weight:800;
-    line-height:1.7;
-    text-align:right;
-    color:#111;
-}
-
-.item-total{
-    font-size:12px;
-    font-weight:900;
-    white-space:nowrap;
-    color:#000;
-}
-
-.item-bottom{
-    display:flex;
-    justify-content:space-between;
-    margin-top:5px;
-    color:#222;
-    font-size:10px;
-    font-weight:700;
-}
-
-.total-box{
-    margin-top:7px;
-    padding:13px 0;
-    border-top:1.5px solid #111;
-    border-bottom:1px dashed #555;
-}
-
-.total-label{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    font-size:12px;
-    font-weight:800;
-}
-
-.total-price{
-    font-size:18px;
-    font-weight:900;
-    margin-top:6px;
-    color:#000;
-}
-
-.footer{
-    text-align:center;
-    padding-top:15px;
-}
-
-.thanks{
-    font-size:11px;
-    font-weight:800;
-    margin-bottom:5px;
-    color:#111;
-}
-
-.footer-text{
-    font-size:10px;
-    color:#222;
-    font-weight:600;
-    line-height:1.8;
-}
-
+.item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.item-name{font-size:12px;font-weight:800;line-height:1.7;text-align:right;color:#111}
+.item-total{font-size:12px;font-weight:900;white-space:nowrap;color:#000}
+.item-bottom{display:flex;justify-content:space-between;margin-top:5px;color:#222;font-size:10px;font-weight:700}
+.total-box{margin-top:7px;padding:13px 0;border-top:1.5px solid #111;border-bottom:1px dashed #555}
+.total-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800}
+.total-price{font-size:18px;font-weight:900;margin-top:6px;color:#000}
+.footer{text-align:center;padding-top:15px}
+.thanks{font-size:11px;font-weight:800;margin-bottom:5px;color:#111}
+.footer-text{font-size:10px;color:#222;font-weight:600;line-height:1.8}
 @media print{
-    @page{
-        size:80mm auto;
-        margin:0;
-    }
-
-    body{
-        width:80mm;
-        padding:6mm 5mm;
-    }
+@page{size:80mm auto;margin:0}
+body{width:80mm;padding:6mm 5mm}
 }
 </style>
 </head>
@@ -2169,72 +1556,50 @@ body{
 <body>
 
 <div class="header">
-
-    <img
-        class="logo"
-        src="https://rezawmrd.github.io/hayat-menu/file_000000005f7471fdbdd33eefd3f2e476.png"
-        alt="HAYAT"
-    >
-
-    <div class="brand">HAYAT COMPLEX</div>
-
-    <div class="subtitle">فاکتور سفارش</div>
-
+<img class="logo" src="https://rezawmrd.github.io/hayat-menu/file_000000005f7471fdbdd33eefd3f2e476.png" alt="HAYAT">
+<div class="brand">HAYAT COMPLEX</div>
+<div class="subtitle">فاکتور سفارش</div>
 </div>
 
 <div class="order-info">
-
-    <div class="info-row">
-        <span class="info-label">شماره سفارش</span>
-        <span class="info-value">#${escapeHTML(String(order.id))}</span>
-    </div>
-
-    <div class="info-row">
-        <span class="info-label">شماره میز</span>
-        <span class="info-value">${escapeHTML(String(order.table_number || ""))}</span>
-    </div>
-
-    <div class="info-row">
-        <span class="info-label">تاریخ</span>
-        <span class="info-value">${date}</span>
-    </div>
-
-    <div class="info-row">
-        <span class="info-label">ساعت</span>
-        <span class="info-value">${time}</span>
-    </div>
-
+<div class="info-row">
+<span class="info-label">شماره سفارش</span>
+<span class="info-value">#${escapeHTML(String(order.id))}</span>
 </div>
 
-<div class="items">
-    ${rows}
+<div class="info-row">
+<span class="info-label">شماره میز</span>
+<span class="info-value">${escapeHTML(String(order.table_number || ""))}</span>
 </div>
+
+<div class="info-row">
+<span class="info-label">تاریخ</span>
+<span class="info-value">${date}</span>
+</div>
+
+<div class="info-row">
+<span class="info-label">ساعت</span>
+<span class="info-value">${time}</span>
+</div>
+</div>
+
+<div class="items">${rows}</div>
 
 <div class="total-box">
-
-    <div class="total-label">
-        <span>مبلغ قابل پرداخت</span>
-        <span>تومان</span>
-    </div>
-
-    <div class="total-price">
-        ${formatNumber(order.total_price)}
-    </div>
-
+<div class="total-label">
+<span>مبلغ قابل پرداخت</span>
+<span>تومان</span>
+</div>
+<div class="total-price">${formatNumber(order.total_price)}</div>
 </div>
 
 <div class="footer">
-
-    <div class="thanks">
-        ممنون که حیات را انتخاب کردید
-    </div>
-
-    <div class="footer-text">
-        HAYAT COMPLEX
-        <br>
-        تجربه‌ای خوش‌طعم، در کنار شما
-    </div>
-
+<div class="thanks">ممنون که حیات را انتخاب کردید</div>
+<div class="footer-text">
+HAYAT COMPLEX
+<br>
+تجربه‌ای خوش‌طعم، در کنار شما
+</div>
 </div>
 
 </body>
@@ -2244,7 +1609,6 @@ body{
     win.document.close();
 
     setTimeout(() => {
-
         win.focus();
         win.print();
 
@@ -2260,18 +1624,21 @@ body{
 function showPanel(id,btn){
 
     document.getElementById("ordersPanel").style.display = "none";
-
     document.getElementById("menuPanel").style.display = "none";
+    document.getElementById("clubPanel").style.display = "none";
 
     document.getElementById(id).style.display = "block";
 
-    document.querySelectorAll(".main-tab")
-    .forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".main-tab").forEach(b => b.classList.remove("active"));
 
     btn.classList.add("active");
 
     if(id === "menuPanel"){
         loadMenu();
+    }
+
+    if(id === "clubPanel"){
+        loadClubMembers();
     }
 }
 
@@ -2284,11 +1651,9 @@ setInterval(() => {
 /* START */
 
 checkAdmin().then(ok => {
-
     if(ok){
         loadOrders();
     }
-
 });
 
 </script>
